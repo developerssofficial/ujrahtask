@@ -153,10 +153,95 @@
     'ইতিমধ্যেই অ্যাকাউন্ট আছে? <a href="login.html" class="text-emerald font-bold">লগইন করুন</a>':
       'Already have an account? <a href="login.html" class="text-emerald font-bold">Login</a>',
 
-    // About / FAQ / Contact / Terms / Privacy Page Heroes
+    // About / FAQ / Contact / Terms / Privacy Page Heroes & Content
     'আমাদের সম্পর্কে ও <span class="gradient-text">কার্যপদ্ধতি</span>': 'About Us & <span class="gradient-text">How It Works</span>',
     'UjrahTask-এর লক্ষ্য, অফারওয়াল পার্টনারশিপ ও স্বচ্ছ টাস্ক রিভিউ সিস্টেম সম্পর্কে জানুন।':
       'Learn about UjrahTask’s mission, offerwall partnerships, and transparent task review system.',
+    'UjrahTask প্ল্যাটফর্মের পরিচিতি': 'About UjrahTask Platform',
+    '<strong>UjrahTask</strong> হলো একটি নৈতিক ও স্বচ্ছ মাইক্রোটাস্ক ও অফারওয়াল প্ল্যাটফর্ম। আরবি <em>"উজরাহ" (أجرة)</em> শব্দের অর্থ পারিশ্রমিক বা মজুরি। আমরা এমন একটি ডিজিটাল পরিবেশ তৈরি করেছি যেখানে ব্যবহারকারীরা কোনো প্রতারণা, স্ক্যাম বা অনৈতিক অফার ছাড়াই তাদের সময় ও প্রচেষ্টার বিনিময়ে সৎ উপার্জন করতে পারেন।':
+      '<strong>UjrahTask</strong> is an ethical and transparent microtask and offerwall platform. The Arabic word <em>"Ujrah" (أجرة)</em> means fair wage or compensation. We have built a digital environment where users can earn honestly for their time and effort without fraud, scams, or unethical offers.',
+    'কীভাবে কাজ করে?': 'How Does It Work?',
+    '<strong>ফ্রি অ্যাকাউন্ট তৈরি:</strong> একটি সঠিক ইমেইল ও মোবাইল নম্বর দিয়ে বিনামূল্যে রেজিস্ট্রেশন করুন। কোনো ডিপোজিট বা রেজিস্ট্রেশন ফি নেই।':
+      '<strong>Create a Free Account:</strong> Register for free with a valid email and mobile number. No deposit or registration fee.',
+    '<strong>টাস্ক নির্বাচন:</strong> ড্যাশবোর্ডে সরাসরি মাইক্রোটাস্ক এবং আপকামিং অফারওয়াল (যেমন CPX Research, Lootably)-এর ক্যাম্পেইন থেকে পছন্দের কাজ শুরু করুন।':
+      '<strong>Choose a Task:</strong> Start any task from direct microtasks or upcoming offerwall campaigns (such as CPX Research, Lootably) in your dashboard.',
+    '<strong>সততার সাথে সম্পন্ন ও স্বয়ংক্রিয় ট্র্যাকিং:</strong> অফারওয়াল সার্ভে সম্পন্ন হলে স্বয়ংক্রিয় পোস্টব্যাকের মাধ্যমে এবং ডাইরেক্ট টাস্কে প্রুফ সাবমিশনের মাধ্যমে তথ্য সিস্টেমে জমা হয়।':
+      '<strong>Complete Honestly & Auto-Tracking:</strong> Completed offerwall surveys are tracked via automatic server postbacks, and direct tasks via proof submission.',
+    '<strong>যাচাই ও উত্তোলন:</strong> বিজ্ঞাপকের ভেরিফিকেশন ও ট্র্যাকিং চার্জব্যাক সাইকেল শেষে ব্যালেন্সে টাকা যুক্ত হয় এবং সর্বনিম্ন ৳৫০ হলেই বিকাশ, নগদ বা রকেটে উইথড্র করা যায়।':
+      '<strong>Verify & Withdraw:</strong> After advertiser verification and the chargeback cycle, funds are added to your balance and can be withdrawn via bKash, Nagad, or Rocket starting at ৳50.',
+    'অফারওয়াল সার্ভিস (ইন্টিগ্রেশন প্রক্রিয়াধীন)': 'Offerwall Services (Integration in Progress)',
+    '<strong>Lootably:</strong> বিশ্বমানের ডিজিটাল অ্যাপস, ওয়েব সাইন-আপ ও ব্রাউজিং অফার্স (শীঘ্রই আসছে)।':
+      '<strong>Lootably:</strong> Global digital apps, web sign-ups, and browsing offers (Coming Soon).',
+    '<strong>CPX Research:</strong> মার্কেট রিসার্চ ও মতামত ভিত্তিক প্রশ্নাবলী (শীঘ্রই আসছে)।':
+      '<strong>CPX Research:</strong> Market research and opinion-based surveys (Coming Soon).',
+    'এই অফারগুলো লাইভ হলে সম্পন্ন হওয়ার পর স্বয়ংক্রিয় সার্ভার-টু-সার্ভার পোস্টব্যাকের মাধ্যমে ব্যালেন্স ট্র্যাক করা হবে।':
+      'Once live, completed offers will be tracked automatically via server-to-server postbacks.',
+    'কেন ৭ থেকে ১৪ দিন ভেরিফিকেশন হোল্ড থাকে?': 'Why Is There a 7 to 14 Day Verification Hold?',
+    'বিজ্ঞাপক নেটওয়ার্কগুলোর সাথে দীর্ঘমেয়াদী স্বচ্ছতা নিশ্চিত করার জন্য এই সময়সীমা রাখা হয়েছে:':
+      'This review period is maintained to ensure long-term transparency with advertiser networks:',
+    '<strong>কোয়ালিটি অডিট:</strong> বিজ্ঞাপক নিশ্চিত করেন যে কাজটি প্রকৃত মানুষ করেছে, কোনো প্রক্সি, ভিপিএন বা স্ক্রিপ্ট নয়।':
+      '<strong>Quality Audit:</strong> Advertisers verify that tasks were completed by a real person without proxies, VPNs, or scripts.',
+
+    // FAQ Page
+    'সচরাচর জিজ্ঞাসিত <span class="gradient-text">প্রশ্নোত্তর (FAQ)</span>': 'Frequently Asked <span class="gradient-text">Questions (FAQ)</span>',
+    'UjrahTask-এর একাউন্ট, টাস্ক ভেরিফিকেশন, পেমেন্ট ও অফারওয়াল সম্পর্কিত সকল তথ্য একসাথে জানুন।':
+      'Find all information about UjrahTask accounts, task verification, payouts, and offerwalls in one place.',
+    'অ্যাকাউন্ট ও নিবন্ধন সংক্রান্ত': 'Account & Registration',
+    '১. UjrahTask-এ কে কে কাজ করতে পারবেন?': '1. Who can work on UjrahTask?',
+    'যেকোনো সৎ ও পরিশ্রমী ব্যক্তি যার একটি সচল স্মার্টফোন বা কম্পিউটার এবং ইন্টারনেট সংযোগ রয়েছে, তিনি ফ্রিতে একাউন্ট খুলে কাজ করতে পারবেন।':
+      'Anyone honest and hardworking with a working smartphone or computer and internet connection can open a free account and start working.',
+    '২. আমি কি একাধিক অ্যাকাউন্ট খুলতে পারি?': '2. Can I open multiple accounts?',
+    '<strong>না, সম্পূর্ণ নিষিদ্ধ।</strong> একজন ব্যক্তির জন্য কেবল ১টি অ্যাকাউন্ট অনুমোদিত। একই আইপি বা ডিভাইসে একাধিক অ্যাকাউন্ট খোলা হলে অ্যান্টি-ফ্রড সিস্টেমে সবগুলো অ্যাকাউন্ট ব্যান করা হবে।':
+      '<strong>No, strictly prohibited.</strong> Only 1 account per person is allowed. Multiple accounts on the same IP or device will all be banned by our anti-fraud system.',
+    '৩. ভিপিএন (VPN) বা প্রক্সি ব্যবহার করে কাজ করা যাবে?': '3. Can I use a VPN or proxy while working?',
+    '<strong>কখনোই নয়।</strong> ভিপিএন, প্রক্সি, টর ব্রাউজার বা অটোমেশন স্ক্রিপ্টের ব্যবহার আন্তর্জাতিক নেটওয়ার্ক এবং আমাদের নীতিমালায় কঠোরভাবে নিষিদ্ধ। এমন কার্যকলাপের প্রমাণ মিললে কোনো নোটিশ ছাড়াই অ্যাকাউন্ট স্থায়ীভাবে ব্যান হবে।':
+      '<strong>Never.</strong> Using VPNs, proxies, Tor browser, or automation scripts is strictly prohibited. Violation results in an immediate permanent ban without notice.',
+    'পারিশ্রমিক ও উত্তোলন সংক্রান্ত': 'Payments & Withdrawals',
+    '৪. সর্বনিম্ন কত টাকা হলে উইথড্র করা যায়?': '4. What is the minimum withdrawal amount?',
+    'আপনার ব্যালেন্সে ভেরিফাইড উপায়ে সর্বনিম্ন <strong>৳ ৫০.০০</strong> জমা হলেই আপনি টাকা তোলার রিকোয়েস্ট পাঠাতে পারবেন।':
+      'You can request a withdrawal as soon as your verified balance reaches <strong>৳ 50.00</strong>.',
+    '৫. টাকা তোলার কী কী মাধ্যম রয়েছে?': '5. What withdrawal methods are supported?',
+    'আমরা বাংলাদেশের বহুল ব্যবহৃত মোবাইল ফাইন্যান্সিয়াল মাধ্যম—<strong>বিকাশ (bKash)</strong>, <strong>নগদ (Nagad)</strong> এবং <strong>রকেট (Rocket)</strong>-এর মাধ্যমে সরাসরি পারিশ্রমিক পরিশোধ করি।':
+      'We pay directly via Bangladesh’s popular mobile financial services: <strong>bKash</strong>, <strong>Nagad</strong>, and <strong>Rocket</strong>.',
+    '৬. কাজ সম্পন্ন করার পর ব্যালেন্স যোগ হতে ৭ থেকে ১৪ দিন সময় কেন লাগতে পারে?':
+      '6. Why can it take 7 to 14 days for balance to be credited?',
+    'আমাদের কাজগুলো বিভিন্ন আন্তর্জাতিক অফারওয়াল (যেমন Lootably, CPX Research) এবং প্রত্যক্ষ বিজ্ঞাপক কর্তৃক স্পনসরকৃত। বিজ্ঞাপকরা নিশ্চিত করেন যে কাজটি কোনো ফেক স্ক্রিপ্ট বা বট ছাড়াই সম্পন্ন হয়েছে। আন্তর্জাতিক নেটওয়ার্কের ভেরিফিকেশন সাইকেল ও চার্জব্যাক ট্র্যাকিংয়ের জন্য ৭–১৪ দিন পর্যালোচনায় থাকে। যাচাই শেষ হওয়া মাত্রই তা উত্তোলনের উপযুক্ত হয়।':
+      'Our tasks are sponsored by global offerwalls (like Lootably, CPX Research) and direct advertisers who verify work is genuine. A 7–14 day review cycle prevents chargebacks and fraud; once verified, funds become withdrawable.',
+    'অফারওয়াল ও টাস্ক পার্টনার্স সংক্রান্ত': 'Offerwalls & Task Partners',
+    '৭. CPX Research বা Lootably অফার কবে চালু হবে এবং কীভাবে ক্রেডিট হয়?':
+      '7. When will CPX Research or Lootably launch and how are rewards credited?',
+    'আমরা Lootably ও CPX Research এর সাথে পার্টনারশিপের জন্য আবেদন প্রক্রিয়ায় আছি; চূড়ান্ত অনুমোদন পাওয়ার পর সার্ভিস চালু হবে। চালুর পর সার্ভার-টু-সার্ভার (S2S) পোস্টব্যাকের মাধ্যমে স্বয়ংক্রিয়ভাবে ব্যালেন্স ক্রেডিট হবে।':
+      'We are in the partnership approval process with Lootably and CPX Research. Once approved, rewards will credit automatically via server-to-server (S2S) postbacks.',
+    '৮. বিজ্ঞাপক যদি কাজটি বাতিল (Chargeback / Reject) করে তবে কী হবে?':
+      '8. What happens if an advertiser rejects or charges back a task?',
+    'বিজ্ঞাপক কোনো কাজকে অসম্পূর্ণ, ডুপ্লিকেট বা ভিপিএন জনিত জালিয়াতি হিসেবে চিহ্নিত করলে উক্ত কাজের কমিশন তারা বাতিল করে দেয়। তাই সততার সাথে সঠিক তথ্য দিয়ে কাজ সম্পন্ন করা আবশ্যক।':
+      'If an advertiser flags a submission as incomplete, duplicate, or fraudulent (e.g. VPN), the commission is canceled. Always complete tasks honestly with accurate information.',
+    'শরিয়াহ ও নৈতিক পলিসি': 'Shariah & Ethical Policy',
+    '৯. UjrahTask কী ধরণের কাজকে নিষিদ্ধ মনে করে?': '9. What types of tasks are prohibited on UjrahTask?',
+    'আমাদের প্ল্যাটফর্মে ক্যাসিনো, অনলাইন বেটিং/জুয়া, সুদী ইনভেস্টমেন্ট স্কিম, ক্রিপ্টো স্পেকুলেশন কিংবা অশালীন কনটেন্ট সংক্রান্ত কোনো অফার অনুমোদন দেওয়া হয় না। আমরা কেবল শিক্ষণীয়, গঠনমূলক ও আইনসঙ্গত কাজ সরবরাহ করি।':
+      'Casino, online betting/gambling, interest-based schemes, crypto speculation, or indecent content are strictly banned. We only allow educational, constructive, and lawful tasks.',
+    '১০. কোনো সমস্যা হলে আমি কীভাবে সহায়তা পাব?': '10. How can I get support if I face an issue?',
+    'যেকোনো প্রশ্নের জন্য আমাদের <a href="contact.html" class="text-emerald">যোগাযোগ পেইজে</a> মেসেজ পাঠান অথবা সরাসরি <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>-এ ইমেইল করুন। আমাদের সাপোর্ট টিম ২৪-৪৮ ঘণ্টার মধ্যে উত্তর দিয়ে থাকে।':
+      'Send a message on our <a href="contact.html" class="text-emerald">Contact page</a> or email <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>. Our support team replies within 24–48 hours.',
+
+    // Contact Page
+    'আমাদের সাথে <span class="gradient-text">যোগাযোগ করুন</span>': 'Contact <span class="gradient-text">Us</span>',
+    'যেকোনো প্রশ্ন, পেমেন্ট জিজ্ঞাসা কিংবা পার্টনারশিপ অনুসন্ধানে আমাদের সাথে যোগাযোগ করুন।':
+      'Reach out to us for any questions, payout inquiries, or partnership requests.',
+    'মালিক ও প্রকাশক তথ্য': 'Owner & Publisher Info',
+    'অপারেশনাল অফিস': 'Operational Office',
+    'হাউজ ১৪, রোড ৫, ব্লক সি<br>মিরপুর-১০, ঢাকা-১২১৬, বাংলাদেশ': 'House 14, Road 5, Block C<br>Mirpur-10, Dhaka-1216, Bangladesh',
+    'ইমেইল সাপোর্ট': 'Email Support',
+    'হেল্পলাইন ও হোয়াটসঅ্যাপ': 'Helpline & WhatsApp',
+    'রেসপন্স টাইম': 'Response Time',
+    'সাধারণত ২৪ থেকে ৪৮ কর্মঘণ্টার মধ্যে প্রতিটি ইমেইল ও বার্তার উত্তর দেওয়া হয়।':
+      'We typically respond to all emails and messages within 24 to 48 business hours.',
+    'বার্তা পাঠান': 'Send a Message',
+    'আপনার পূর্ণ নাম:': 'Your Full Name:',
+    'আপনার ইমেইল ঠিকানা:': 'Your Email Address:',
+    'মেসেজের বিষয় (Subject):': 'Subject:',
+    'আপনার বার্তা বিস্তারিত লিখুন:': 'Write your message in detail:',
+
     'সাধারণ জিজ্ঞাসা ও <span class="gradient-text">উত্তর (FAQ)</span>': 'Frequently Asked <span class="gradient-text">Questions (FAQ)</span>',
     'যোগাযোগ ও <span class="gradient-text">সাপোর্ট</span>': 'Contact & <span class="gradient-text">Support</span>',
     'ব্যবহারের <span class="gradient-text">শর্তাবলী</span>': 'Terms of <span class="gradient-text">Service</span>',
@@ -220,7 +305,13 @@
     'সফলভাবে লগআউট হয়েছে': 'Logged out successfully',
     'অনুগ্রহ করে কাজের বিবরণ বা প্রমাণের প্রমাণ লিখুন': 'Please enter your work details or proof',
     'সার্ভে শুরু করুন': 'Start Survey',
-    'সার্ভে ওয়াল লোড হচ্ছে...': 'Loading survey wall...'
+    'সার্ভে ওয়াল লোড হচ্ছে...': 'Loading survey wall...',
+    'সার্ভে ওয়ালে অংশ নিতে লগইন প্রয়োজন': 'Login Required to Access Survey Wall',
+    'CPX Research সার্ভে সম্পন্ন করে সঠিক পয়েন্ট ও অর্জিত অর্থ পাওয়ার জন্য আপনার ভেরিফাইড অ্যাকাউন্টে লগইন থাকা আবশ্যক।':
+      'You must be logged into your verified account to complete CPX Research surveys and receive your earned rewards.',
+    'লগইন করে সার্ভে শুরু করুন': 'Login to Start Surveys',
+    'লগইন প্রয়োজন': 'Login Required',
+    'সার্ভে ওয়াল সুরক্ষিতভাবে লোড হচ্ছে...': 'Securely loading survey wall...'
   };
 
   function getLang() {
@@ -259,11 +350,12 @@
     const bnTitle = document.documentElement.dataset.bnTitle;
     document.title = lang === 'en' ? (TITLE_TRANSLATIONS[normalize(bnTitle)] || bnTitle) : bnTitle;
 
-    // Translate matching elements
+    // Translate matching elements (skip dynamic containers owned by app.js)
     const selectors = 'h1, h2, h3, h4, p, a, button, span, label, li, .hero-badge, .step-number';
     document.querySelectorAll(selectors).forEach(el => {
       // Skip elements that contain other block/complex structure unless they are in TRANSLATIONS directly
       if (el.classList.contains('lang-btn')) return;
+      if (el.closest('#nav-auth-actions, #tasks-container, #cpx-wall-render-area, #cpx-live-badge')) return;
 
       if (!el.dataset.bnHtml) {
         el.dataset.bnHtml = el.innerHTML;

@@ -398,18 +398,18 @@ document.addEventListener('DOMContentLoaded', () => {
       wallArea.innerHTML = `
         <div style="text-align: center; padding: 40px 20px; background: rgba(15, 23, 42, 0.5); border-radius: 12px; border: 1px dashed rgba(255, 255, 255, 0.12);">
           <i class="fa-solid fa-lock" style="font-size: 2.2rem; color: #fbbf24; margin-bottom: 14px;"></i>
-          <h4 style="font-size: 1.15rem; margin-bottom: 8px; color: #fff;">সার্ভে ওয়ালে অংশ নিতে লগইন প্রয়োজন</h4>
+          <h4 style="font-size: 1.15rem; margin-bottom: 8px; color: #fff;">${tr('সার্ভে ওয়ালে অংশ নিতে লগইন প্রয়োজন')}</h4>
           <p style="color: var(--text-dim); max-width: 480px; margin: 0 auto 20px; font-size: 0.92rem; line-height: 1.5;">
-            CPX Research সার্ভে সম্পন্ন করে সঠিক পয়েন্ট ও অর্জিত অর্থ পাওয়ার জন্য আপনার ভেরিফাইড অ্যাকাউন্টে লগইন থাকা আবশ্যক।
+            ${tr('CPX Research সার্ভে সম্পন্ন করে সঠিক পয়েন্ট ও অর্জিত অর্থ পাওয়ার জন্য আপনার ভেরিফাইড অ্যাকাউন্টে লগইন থাকা আবশ্যক।')}
           </p>
           <a href="login.html" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
-            <i class="fa-solid fa-right-to-bracket"></i> লগইন করে সার্ভে শুরু করুন
+            <i class="fa-solid fa-right-to-bracket"></i> ${tr('লগইন করে সার্ভে শুরু করুন')}
           </a>
         </div>
       `;
       const liveBadge = document.getElementById('cpx-live-badge');
       if (liveBadge) {
-        liveBadge.innerHTML = '<i class="fa-solid fa-lock"></i> লগইন প্রয়োজন';
+        liveBadge.innerHTML = `<i class="fa-solid fa-lock"></i> ${tr('লগইন প্রয়োজন')}`;
         liveBadge.style.color = '#fbbf24';
         liveBadge.style.borderColor = 'rgba(245, 158, 11, 0.3)';
         liveBadge.style.background = 'rgba(245, 158, 11, 0.1)';
@@ -422,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
       wallArea.innerHTML = `
         <div style="text-align: center; padding: 40px 20px;">
           <i class="fa-solid fa-spinner fa-spin" style="font-size: 2.2rem; color: var(--emerald); margin-bottom: 12px;"></i>
-          <p style="color: var(--text-dim);">সার্ভে ওয়াল সুরক্ষিতভাবে লোড হচ্ছে...</p>
+          <p style="color: var(--text-dim);">${tr('সার্ভে ওয়াল সুরক্ষিতভাবে লোড হচ্ছে...')}</p>
         </div>
       `;
 
