@@ -285,6 +285,8 @@
     'নিবন্ধন করার সময় সঠিক নাম, সক্রিয় মোবাইল নম্বর (বিকাশ/নগদ) ও যোগাযোগের তথ্য প্রদান করতে হবে।':
       'You must provide your accurate name, active mobile number (bKash/Nagad), and contact details during registration.',
     '২. নিষিদ্ধ কার্যকলাপ ও অ্যান্টি-ফ্রড নীতি': '2. Prohibited Activities & Anti-Fraud Policy',
+    '<strong>কঠোর সতর্কতা:</strong> কোনো প্রকার ভিপিএন (VPN), প্রক্সি (Proxy), টর ব্রাউজার (TOR), ইমুলেটর বা অটোমেশন স্ক্রিপ্ট ব্যবহার করা কঠোরভাবে নিষিদ্ধ।':
+      '<strong>Strict Warning:</strong> Using any VPN, Proxy, TOR browser, emulator, or automation script is strictly prohibited.',
     'নিম্নলিখিত কার্যকলাপ চিহ্নিত হলে একাউন্টটি কোনো নোটিশ ছাড়াই সাথে সাথে স্থায়ীভাবে ব্যান করা হবে এবং সমস্ত ব্যালেন্স বাতিল হবে:':
       'If any of the following activities are detected, your account will be permanently banned immediately without notice and all balances forfeited:',
     'ভুয়া স্ক্রিনশট, এডিটেড ছবি বা অন্যের প্রমাণ নিজের বলে জমা দেওয়া।':
@@ -426,7 +428,7 @@
     document.title = lang === 'en' ? (TITLE_TRANSLATIONS[normalize(bnTitle)] || bnTitle) : bnTitle;
 
     // Translate matching elements (skip dynamic containers owned by app.js)
-    const selectors = 'h1, h2, h3, h4, p, a, button, span, label, li, option, .hero-badge, .step-number, .partner-logo, .badge-info-box';
+    const selectors = 'h1, h2, h3, h4, p, a, button, span, label, li, option, .hero-badge, .step-number, .partner-logo, .badge-info-box, .badge-warning-box';
     document.querySelectorAll(selectors).forEach(el => {
       // Skip elements that contain other block/complex structure unless they are in TRANSLATIONS directly
       if (el.classList.contains('lang-btn')) return;
