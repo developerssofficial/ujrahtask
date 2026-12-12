@@ -86,6 +86,7 @@
         }
 
         const user = data.user;
+        const hasSession = !!data.session;
         const sessionData = {
           id: user.id, // Permanent UUID
           email: user.email,
@@ -94,9 +95,12 @@
           balance: 0.0,
           pending: 0.0,
           withdrawn: 0.0,
-          isRealAuth: true
+          isRealAuth: true,
+          needsEmailConfirmation: !hasSession
         };
-        localStorage.setItem('ujrah_user', JSON.stringify(sessionData));
+        if (hasSession) {
+          localStorage.setItem('ujrah_user', JSON.stringify(sessionData));
+        }
         return sessionData;
       }
 
@@ -193,6 +197,31 @@
         throw new Error(data.error || 'Failed to generate survey wall session.');
       }
       return data.url;
+    },
+
+    // Fetch user's real completed/pending/chargeback transactions from Supabase
+    getTransactions: async function() {
+      if (!supabase) return [];
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session || !session.user) return [];
+
+        const { data, error } = await supabase
+          .from('transactions')
+          .select('id, trans_id, provider, points, amount_bdt, status, hold_until, created_at')
+          .eq('user_id', session.user.id)
+          .order('created_at', { ascending: false })
+          .limit(25);
+
+        if (error) {
+          console.error('[UjrahTask Transactions]: Error fetching transactions:', error);
+          return [];
+        }
+        return data || [];
+      } catch (e) {
+        console.error('[UjrahTask Transactions]: Exception:', e);
+        return [];
+      }
     }
   };
 })();

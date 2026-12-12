@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateAuthHeader();
         updateWalletUI();
         renderCPXSurveyWall();
+        loadAndRenderUserTransactions();
       }
     });
   }
@@ -595,8 +596,23 @@ document.addEventListener('DOMContentLoaded', () => {
           localStorage.setItem('ujrah_user', JSON.stringify(newUser));
         }
 
+        if (newUser && newUser.needsEmailConfirmation) {
+          if (alertBox) {
+            alertBox.style.display = 'block';
+            alertBox.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+            alertBox.style.background = 'rgba(16, 185, 129, 0.12)';
+            alertBox.style.color = '#a7f3d0';
+            alertBox.innerHTML = isEnglish()
+              ? '<i class="fa-solid fa-envelope-circle-check"></i> Account created! Please check your email inbox (or spam folder) and click the confirmation link before logging in.'
+              : '<i class="fa-solid fa-envelope-circle-check"></i> অ্যাকাউন্ট তৈরি হয়েছে! অনুগ্রহ করে আপনার ইমেইল ইনবক্স (বা স্প্যাম ফোল্ডার) থেকে কনফার্মেশন লিংকে ক্লিক করে লগইন করুন।';
+          }
+          showToast(isEnglish() ? 'Account created! Please verify your email.' : 'অ্যাকাউন্ট তৈরি হয়েছে! ইমেইল ভেরিফাই করে লগইন করুন।', 'success');
+          signupForm.reset();
+          return;
+        }
+
         currentUser = newUser;
-        showToast('আলহামদুলিল্লাহ! অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে। টাস্ক ড্যাশবোর্ডে স্বাগতম!', 'success');
+        showToast(isEnglish() ? 'Account created successfully! Welcome to the dashboard.' : 'আলহামদুলিল্লাহ! অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে। টাস্ক ড্যাশবোর্ডে স্বাগতম!', 'success');
         setTimeout(() => {
           window.location.href = 'tasks.html';
         }, 1200);
@@ -660,6 +676,104 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4000);
   }
 
+  // Load & Render User Transactions + Work Summary
+  let cachedTransactions = [];
+  async function loadAndRenderUserTransactions() {
+    if (!currentUser || !window.ujrahAuth || !window.ujrahAuth.getTransactions) return;
+    cachedTransactions = await window.ujrahAuth.getTransactions();
+    renderUserWorkSummary();
+    renderTransactionHistory();
+  }
+
+  function renderUserWorkSummary() {
+    const summaryEl = document.getElementById('user-work-summary');
+    if (!summaryEl || !currentUser) return;
+
+    const en = isEnglish();
+    const completedCount = cachedTransactions.filter(tx => tx.status !== 'chargeback').length;
+
+    summaryEl.style.display = 'block';
+    summaryEl.innerHTML = `
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.22); border-radius: 12px;">
+        <div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">${en ? 'Completed Surveys' : 'সম্পন্ন সার্ভে'}</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: #fff;">${completedCount}</div>
+        </div>
+        <div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">${en ? 'Pending (Hold)' : 'যাচাই প্রক্রিয়াধীন'}</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: var(--gold);">৳ ${userWallet.pending.toFixed(2)}</div>
+        </div>
+        <div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">${en ? 'Available Balance' : 'উত্তোলনযোগ্য ব্যালেন্স'}</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: var(--emerald);">৳ ${userWallet.available.toFixed(2)}</div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: flex-end;">
+          <button type="button" id="btn-refresh-work" class="btn btn-glass btn-sm" style="font-size: 0.8rem;">
+            <i class="fa-solid fa-rotate"></i> ${en ? 'Refresh Status' : 'স্ট্যাটাস রিফ্রেশ'}
+          </button>
+        </div>
+      </div>
+    `;
+
+    const refreshBtn = document.getElementById('btn-refresh-work');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', async () => {
+        refreshBtn.disabled = true;
+        const freshUser = await window.ujrahAuth.getCurrentUser();
+        if (freshUser) {
+          currentUser = freshUser;
+          userWallet.available = freshUser.balance || 0.0;
+          userWallet.pending = freshUser.pending || 0.0;
+          userWallet.withdrawn = freshUser.withdrawn || 0.0;
+          updateAuthHeader();
+          updateWalletUI();
+        }
+        await loadAndRenderUserTransactions();
+        showToast(en ? 'Work & balance updated!' : 'কাজ ও ব্যালেন্স আপডেট হয়েছে!', 'success');
+      });
+    }
+  }
+
+  function renderTransactionHistory() {
+    if (!payoutHistoryList) return;
+    const en = isEnglish();
+
+    if (!cachedTransactions || cachedTransactions.length === 0) {
+      payoutHistoryList.innerHTML = `
+        <li class="empty-history-notice">
+          <span>${en ? 'No completed surveys or transactions yet. Complete surveys to start earning.' : 'বর্তমানে কোনো পেন্ডিং লেনদেন নেই। কাজ সম্পন্ন করে ব্যালেন্স তৈরি করুন।'}</span>
+        </li>
+      `;
+      return;
+    }
+
+    payoutHistoryList.innerHTML = '';
+    cachedTransactions.forEach(tx => {
+      const li = document.createElement('li');
+      const amt = Number(tx.amount_bdt || 0);
+      const isChargeback = tx.status === 'chargeback';
+      const isCompleted = tx.status === 'completed';
+      const statusLabel = isChargeback
+        ? (en ? 'Reversed' : 'বাতিল')
+        : isCompleted
+          ? (en ? 'Approved' : 'অনুমোদিত')
+          : (en ? 'Pending Hold' : 'যাচাই প্রক্রিয়াধীন');
+      const statusColor = isChargeback ? 'var(--danger)' : isCompleted ? 'var(--emerald)' : 'var(--gold)';
+      const dateStr = tx.created_at ? new Date(tx.created_at).toLocaleDateString() : '';
+
+      li.innerHTML = `
+        <span>
+          <i class="fa-solid ${isChargeback ? 'fa-rotate-left text-danger' : 'fa-circle-check text-emerald'}"></i>
+          ${tx.provider || 'CPX Research'} · <small style="color: var(--text-dim);">${tx.trans_id} (${dateStr})</small>
+        </span>
+        <span style="color: ${statusColor}; font-weight: 700;">
+          ${amt >= 0 ? '+' : ''}৳ ${amt.toFixed(2)} (${statusLabel})
+        </span>
+      `;
+      payoutHistoryList.appendChild(li);
+    });
+  }
+
   // Re-render dynamic UI when language changes
   document.addEventListener('ujrah:langchange', () => {
     updateAuthHeader();
@@ -667,5 +781,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderTasks();
     }
     renderCPXSurveyWall();
+    renderUserWorkSummary();
+    renderTransactionHistory();
   });
 });

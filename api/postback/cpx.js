@@ -43,10 +43,10 @@ module.exports = async function handler(req, res) {
       return res.status(500).json({ error: 'Server configuration error: CPX_SECURE_HASH missing' });
     }
 
-    // 3. Verify secure_hash = MD5(user_id + "-" + appSecureHash) using exact incoming user_id
+    // 3. Verify secure_hash = MD5(trans_id + "-" + appSecureHash) per CPX Research postback spec
     const expectedHash = crypto
       .createHash('md5')
-      .update(`${user_id.trim()}-${appSecureHash.trim()}`)
+      .update(`${String(trans_id).trim()}-${appSecureHash.trim()}`)
       .digest('hex');
 
     if (secure_hash.toLowerCase() !== expectedHash.toLowerCase()) {

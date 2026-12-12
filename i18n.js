@@ -90,6 +90,8 @@
     '<strong>গুরুত্বপূর্ণ সতকর্তা:</strong> কোনো ধরণের ভিপিএন/প্রক্সি দিয়ে কাজ জমা দিলে তা স্বয়ংক্রিয় অ্যালগরিদমে ধরা পড়বে এবং একাউন্ট সাথে সাথে ব্যান হবে। কাজ শেষে প্রমাণপত্র দিলে বিজ্ঞাপক ভেরিফিকেশন ও ট্র্যাকিং চার্জব্যাক রোধে ৭-১৪ দিন পর্যন্ত হোল্ড থাকতে পারে।':
       '<strong>Important Warning:</strong> Submitting tasks using any VPN/proxy will be detected by our automated anti-fraud system and result in an immediate ban. A 7–14 day hold may apply after submission for advertiser verification and chargeback prevention.',
     'সার্ভে অ্যাক্টিভ': 'Surveys Active',
+    'CPX Research লাইভ সার্ভে ওয়াল সক্রিয় রয়েছে! লগইন করে প্রতিদিন নতুন সার্ভে সম্পন্ন করুন — কাজ শেষে স্বয়ংক্রিয়ভাবে ব্যালেন্সে ক্রেডিট যোগ হবে (ভেরিফিকেশন হোল্ড ৭–১৪ দিন)।':
+      'CPX Research Live Survey Wall is active! Log in and complete new daily surveys — rewards are credited automatically upon completion (7–14 day verification hold).',
     'আমরা Lootably ও CPX Research এর সাথে পার্টনারশিপের জন্য আবেদন প্রক্রিয়ায় আছি; চূড়ান্ত অনুমোদন পাওয়ার পর সার্ভিস চালু হবে।':
       'We are in the partnership approval process with Lootably and CPX Research; the service will launch once final approval is received.',
     'সার্ভে ওয়াল লোড হচ্ছে...': 'Loading survey wall...',
