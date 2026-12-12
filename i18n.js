@@ -252,8 +252,8 @@
     'মেসেজ পাঠান': 'Send Message',
     '<strong>সঞ্জীব সরকার (Sanjib Sarker)</strong><br>ব্যক্তিমালিকানাধীন ডিজিটাল পাবলিশার<br><span style="font-size: 0.8rem; color: var(--text-dim);">e-TIN Ref: 749215839211 (কর অঞ্চল ১১, ঢাকা)</span>':
       '<strong>Sanjib Sarker</strong><br>Sole Proprietorship Digital Publisher<br><span style="font-size: 0.8rem; color: var(--text-dim);">e-TIN Ref: 749215839211 (Tax Zone 11, Dhaka)</span>',
-    '+৮৮০ ১৭১২-৮৯৪৫২১<br><span style="font-size: 0.8rem; color: var(--text-dim);">শনিবার - বৃহস্পতিবার (সকাল ১০টা - সন্ধ্যা ৭টা)</span>':
-      '+880 1712-894521<br><span style="font-size: 0.8rem; color: var(--text-dim);">Saturday - Thursday (10:00 AM - 7:00 PM)</span>',
+    '+৮৮০ ১৩৩৬৪ ১০৫৮৪<br><span style="font-size: 0.8rem; color: var(--text-dim);">শনিবার - বৃহস্পতিবার (সকাল ১০টা - সন্ধ্যা ৭টা)</span>':
+      '+880 13364 10584<br><span style="font-size: 0.8rem; color: var(--text-dim);">Saturday - Thursday (10:00 AM - 7:00 PM)</span>',
     'বার্তা পাঠান': 'Send a Message',
     'আপনার পূর্ণ নাম:': 'Your Full Name:',
     'আপনার ইমেইল ঠিকানা:': 'Your Email Address:',
