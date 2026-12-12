@@ -192,6 +192,8 @@
     'প্রাতিষ্ঠানিক ও মালিকানা পরিচয়': 'Business & Ownership Identity',
     '<strong>মালিক ও প্রকাশক:</strong> সঞ্জীব সরকার (Sanjib Sarker), একক ডিজিটাল প্রকাশক<br> <strong>ঠিকানা:</strong> হাউজ ১৪, রোড ৫, ব্লক সি, মিরপুর-১০, ঢাকা-১২১৬, বাংলাদেশ।<br> <strong>ইমেইল:</strong> <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>':
       '<strong>Owner & Publisher:</strong> Sanjib Sarker, Sole Digital Publisher<br> <strong>Address:</strong> House 14, Road 5, Block C, Mirpur-10, Dhaka-1216, Bangladesh.<br> <strong>Email:</strong> <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>',
+    '<strong>UjrahTask ডিজিটাল প্ল্যাটফর্ম</strong><br> <strong>মালিক ও প্রকাশক:</strong> সঞ্জীব সরকার (Sanjib Sarker), একক ডিজিটাল প্রকাশক<br> <strong>e-TIN Ref:</strong> 749215839211 (কর অঞ্চল ১১, ঢাকা)<br> <strong>ঠিকানা:</strong> হাউজ ১৪, রোড ৫, ব্লক সি, মিরপুর-১০, ঢাকা-১২১৬, বাংলাদেশ।<br> <strong>ইমেইল:</strong> <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>':
+      '<strong>UjrahTask Digital Platform</strong><br> <strong>Owner & Publisher:</strong> Sanjib Sarker, Sole Digital Publisher<br> <strong>e-TIN Ref:</strong> 749215839211 (Tax Zone 11, Dhaka)<br> <strong>Address:</strong> House 14, Road 5, Block C, Mirpur-10, Dhaka-1216, Bangladesh.<br> <strong>Email:</strong> <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>',
 
     // FAQ Page
     'সচরাচর জিজ্ঞাসিত <span class="gradient-text">প্রশ্নোত্তর (FAQ)</span>': 'Frequently Asked <span class="gradient-text">Questions (FAQ)</span>',
@@ -257,6 +259,12 @@
     'আপনার ইমেইল ঠিকানা:': 'Your Email Address:',
     'মেসেজের বিষয় (Subject):': 'Subject:',
     'আপনার বার্তা বিস্তারিত লিখুন:': 'Write your message in detail:',
+    '<strong>দ্রুত সহায়তার জন্য:</strong> আপনার মেসেজে রেজিস্ট্রেশন করা ইমেইল এবং সম্পর্কিত টাস্ক আইডি উল্লেখ করতে ভুলবেন না।':
+      '<strong>For Faster Support:</strong> Please include your registered email and relevant Task ID in your message.',
+    'টাস্ক ভেরিফিকেশন ও পোস্টব্যাক সম্পর্কিত': 'Task Verification & Postback Related',
+    'পেমেন্ট ও উইথড্র হোল্ড জিজ্ঞাসা': 'Payment & Withdrawal Hold Inquiry',
+    'বিজ্ঞাপক / অফারওয়াল পার্টনারশিপ': 'Advertiser / Offerwall Partnership',
+    'অন্যান্য সাধারণ প্রশ্ন': 'Other General Questions',
 
     'সাধারণ জিজ্ঞাসা ও <span class="gradient-text">উত্তর (FAQ)</span>': 'Frequently Asked <span class="gradient-text">Questions (FAQ)</span>',
     'যোগাযোগ ও <span class="gradient-text">সাপোর্ট</span>': 'Contact & <span class="gradient-text">Support</span>',
@@ -367,7 +375,7 @@
     document.title = lang === 'en' ? (TITLE_TRANSLATIONS[normalize(bnTitle)] || bnTitle) : bnTitle;
 
     // Translate matching elements (skip dynamic containers owned by app.js)
-    const selectors = 'h1, h2, h3, h4, p, a, button, span, label, li, .hero-badge, .step-number, .partner-logo';
+    const selectors = 'h1, h2, h3, h4, p, a, button, span, label, li, option, .hero-badge, .step-number, .partner-logo, .badge-info-box';
     document.querySelectorAll(selectors).forEach(el => {
       // Skip elements that contain other block/complex structure unless they are in TRANSLATIONS directly
       if (el.classList.contains('lang-btn')) return;
