@@ -87,6 +87,8 @@
     'আপকামিং অফারওয়াল সার্ভিসেস': 'Upcoming Offerwall Services',
     'অফারওয়াল ইন্টিগ্রেশন (শীঘ্রই চালু হচ্ছে)': 'Offerwall Integrations (Launching Soon)',
     'CPX Research লাইভ সার্ভে ওয়াল': 'CPX Research Live Survey Wall',
+    '<strong>গুরুত্বপূর্ণ সতকর্তা:</strong> কোনো ধরণের ভিপিএন/প্রক্সি দিয়ে কাজ জমা দিলে তা স্বয়ংক্রিয় অ্যালগরিদমে ধরা পড়বে এবং একাউন্ট সাথে সাথে ব্যান হবে। কাজ শেষে প্রমাণপত্র দিলে বিজ্ঞাপক ভেরিফিকেশন ও ট্র্যাকিং চার্জব্যাক রোধে ৭-১৪ দিন পর্যন্ত হোল্ড থাকতে পারে।':
+      '<strong>Important Warning:</strong> Submitting tasks using any VPN/proxy will be detected by our automated anti-fraud system and result in an immediate ban. A 7–14 day hold may apply after submission for advertiser verification and chargeback prevention.',
     'সার্ভে অ্যাক্টিভ': 'Surveys Active',
     'আমরা Lootably ও CPX Research এর সাথে পার্টনারশিপের জন্য আবেদন প্রক্রিয়ায় আছি; চূড়ান্ত অনুমোদন পাওয়ার পর সার্ভিস চালু হবে।':
       'We are in the partnership approval process with Lootably and CPX Research; the service will launch once final approval is received.',
@@ -181,6 +183,15 @@
       'This review period is maintained to ensure long-term transparency with advertiser networks:',
     '<strong>কোয়ালিটি অডিট:</strong> বিজ্ঞাপক নিশ্চিত করেন যে কাজটি প্রকৃত মানুষ করেছে, কোনো প্রক্সি, ভিপিএন বা স্ক্রিপ্ট নয়।':
       '<strong>Quality Audit:</strong> Advertisers verify that tasks were completed by a real person without proxies, VPNs, or scripts.',
+    '<strong>আমাদের ভিশন:</strong> বিশ্বস্ত বিজ্ঞাপক ও শীর্ষস্থানীয় অফারওয়াল নেটওয়ার্কের কাজগুলো স্থানীয় ব্যবহারকারীদের কাছে সহজে পৌঁছে দেওয়া এবং প্রতিটি সঠিক কাজের জন্য বিকাশ, নগদ ও রকেটে নিশ্চিত পারিশ্রমিক হস্তান্তর করা।':
+      '<strong>Our Vision:</strong> To bring trusted advertisers and leading offerwall tasks to local users and deliver guaranteed payouts via bKash, Nagad, and Rocket for every valid task.',
+    '<strong>চার্জব্যাক প্রতিরোধ:</strong> ভুয়া লিড বা বাতিল হওয়া কাজের ক্ষেত্রে চার্জব্যাক প্রটেকশন বজায় রাখা।':
+      '<strong>Chargeback Prevention:</strong> Maintaining chargeback protection against fake leads or rejected submissions.',
+    '<strong>ন্যায্য ব্যবহারকারীদের সুরক্ষা:</strong> সৎ কর্মীরা যেন কোনো ভুল বা পেনাল্টির শিকার না হন।':
+      '<strong>Protecting Honest Workers:</strong> Ensuring honest workers never face unfair penalties.',
+    'প্রাতিষ্ঠানিক ও মালিকানা পরিচয়': 'Business & Ownership Identity',
+    '<strong>মালিক ও প্রকাশক:</strong> সঞ্জীব সরকার (Sanjib Sarker), একক ডিজিটাল প্রকাশক<br> <strong>ঠিকানা:</strong> হাউজ ১৪, রোড ৫, ব্লক সি, মিরপুর-১০, ঢাকা-১২১৬, বাংলাদেশ।<br> <strong>ইমেইল:</strong> <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>':
+      '<strong>Owner & Publisher:</strong> Sanjib Sarker, Sole Digital Publisher<br> <strong>Address:</strong> House 14, Road 5, Block C, Mirpur-10, Dhaka-1216, Bangladesh.<br> <strong>Email:</strong> <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>',
 
     // FAQ Page
     'সচরাচর জিজ্ঞাসিত <span class="gradient-text">প্রশ্নোত্তর (FAQ)</span>': 'Frequently Asked <span class="gradient-text">Questions (FAQ)</span>',
@@ -236,6 +247,11 @@
     'রেসপন্স টাইম': 'Response Time',
     'সাধারণত ২৪ থেকে ৪৮ কর্মঘণ্টার মধ্যে প্রতিটি ইমেইল ও বার্তার উত্তর দেওয়া হয়।':
       'We typically respond to all emails and messages within 24 to 48 business hours.',
+    'মেসেজ পাঠান': 'Send Message',
+    '<strong>সঞ্জীব সরকার (Sanjib Sarker)</strong><br>ব্যক্তিমালিকানাধীন ডিজিটাল পাবলিশার<br><span style="font-size: 0.8rem; color: var(--text-dim);">e-TIN Ref: 749215839211 (কর অঞ্চল ১১, ঢাকা)</span>':
+      '<strong>Sanjib Sarker</strong><br>Sole Proprietorship Digital Publisher<br><span style="font-size: 0.8rem; color: var(--text-dim);">e-TIN Ref: 749215839211 (Tax Zone 11, Dhaka)</span>',
+    '+৮৮০ ১৭১২-৮৯৪৫২১<br><span style="font-size: 0.8rem; color: var(--text-dim);">শনিবার - বৃহস্পতিবার (সকাল ১০টা - সন্ধ্যা ৭টা)</span>':
+      '+880 1712-894521<br><span style="font-size: 0.8rem; color: var(--text-dim);">Saturday - Thursday (10:00 AM - 7:00 PM)</span>',
     'বার্তা পাঠান': 'Send a Message',
     'আপনার পূর্ণ নাম:': 'Your Full Name:',
     'আপনার ইমেইল ঠিকানা:': 'Your Email Address:',
@@ -351,7 +367,7 @@
     document.title = lang === 'en' ? (TITLE_TRANSLATIONS[normalize(bnTitle)] || bnTitle) : bnTitle;
 
     // Translate matching elements (skip dynamic containers owned by app.js)
-    const selectors = 'h1, h2, h3, h4, p, a, button, span, label, li, .hero-badge, .step-number';
+    const selectors = 'h1, h2, h3, h4, p, a, button, span, label, li, .hero-badge, .step-number, .partner-logo';
     document.querySelectorAll(selectors).forEach(el => {
       // Skip elements that contain other block/complex structure unless they are in TRANSLATIONS directly
       if (el.classList.contains('lang-btn')) return;
