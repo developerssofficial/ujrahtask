@@ -138,3 +138,92 @@ BEGIN
   );
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- 9. Security Hardening: Prevent client-side balance tampering on profiles
+CREATE OR REPLACE FUNCTION public.protect_profile_balances()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF COALESCE(current_setting('request.jwt.claim.role', true), '') <> 'service_role' THEN
+    IF NEW.balance IS DISTINCT FROM OLD.balance
+       OR NEW.pending_balance IS DISTINCT FROM OLD.pending_balance
+       OR NEW.withdrawn_balance IS DISTINCT FROM OLD.withdrawn_balance THEN
+      RAISE EXCEPTION 'Unauthorized: balance fields can only be modified by the server.';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_protect_profile_balances ON public.profiles;
+CREATE TRIGGER trg_protect_profile_balances
+  BEFORE UPDATE ON public.profiles
+  FOR EACH ROW EXECUTE FUNCTION public.protect_profile_balances();
+
+-- 10. Withdrawals Table & Atomic Server-Side Withdrawal RPC
+CREATE TABLE IF NOT EXISTS public.withdrawals (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  method TEXT NOT NULL CHECK (method IN ('bKash', 'Nagad', 'Rocket')),
+  phone TEXT NOT NULL,
+  amount_bdt NUMERIC(12, 2) NOT NULL CHECK (amount_bdt >= 50.00),
+  status TEXT DEFAULT 'pending' NOT NULL CHECK (status IN ('pending', 'paid', 'rejected')),
+  created_at TIMESTAMPTZ DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_withdrawals_user_id ON public.withdrawals(user_id);
+ALTER TABLE public.withdrawals ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Users can view their own withdrawals" ON public.withdrawals;
+CREATE POLICY "Users can view their own withdrawals"
+  ON public.withdrawals FOR SELECT
+  USING (auth.uid() = user_id);
+
+CREATE OR REPLACE FUNCTION public.request_withdrawal(
+  p_method TEXT,
+  p_phone TEXT,
+  p_amount NUMERIC
+)
+RETURNS JSON AS $$
+DECLARE
+  v_user_id UUID := auth.uid();
+  v_balance NUMERIC(12, 2);
+  v_withdrawal_id UUID;
+BEGIN
+  IF v_user_id IS NULL THEN
+    RAISE EXCEPTION 'Authentication required';
+  END IF;
+
+  IF p_method NOT IN ('bKash', 'Nagad', 'Rocket') THEN
+    RAISE EXCEPTION 'Invalid payment method';
+  END IF;
+
+  IF p_amount IS NULL OR p_amount < 50.00 THEN
+    RAISE EXCEPTION 'Minimum withdrawal amount is 50.00 BDT';
+  END IF;
+
+  SELECT balance INTO v_balance
+  FROM public.profiles
+  WHERE id = v_user_id
+  FOR UPDATE;
+
+  IF NOT FOUND OR v_balance < p_amount THEN
+    RAISE EXCEPTION 'Insufficient available balance';
+  END IF;
+
+  UPDATE public.profiles
+  SET balance = balance - p_amount,
+      withdrawn_balance = withdrawn_balance + p_amount,
+      updated_at = NOW()
+  WHERE id = v_user_id;
+
+  INSERT INTO public.withdrawals (user_id, method, phone, amount_bdt, status)
+  VALUES (v_user_id, p_method, p_phone, p_amount, 'pending')
+  RETURNING id INTO v_withdrawal_id;
+
+  RETURN json_build_object(
+    'success', true,
+    'withdrawal_id', v_withdrawal_id,
+    'new_balance', v_balance - p_amount
+  );
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;

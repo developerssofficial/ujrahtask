@@ -185,18 +185,43 @@
       localStorage.removeItem('ujrah_user');
     },
 
-    // Securely retrieve the CPX Wall URL from server without exposing hash
+    // Securely retrieve the CPX Wall URL from server using verified Supabase JWT
     getCPXWallUrl: async function(userId) {
-      if (!userId) {
+      if (!userId || !supabase) {
         throw new Error('User must be logged in to access CPX survey wall.');
       }
 
-      const res = await fetch(`/api/cpx/wall-url?user_id=${encodeURIComponent(userId)}`);
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session || !session.access_token) {
+        throw new Error('Active session expired. Please log in again.');
+      }
+
+      const res = await fetch('/api/cpx/wall-url', {
+        headers: {
+          'Authorization': `Bearer ${session.access_token}`
+        }
+      });
       const data = await res.json();
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Failed to generate survey wall session.');
       }
       return data.url;
+    },
+
+    // Atomic server-side withdrawal request via Supabase RPC
+    requestWithdrawal: async function(method, phone, amount) {
+      if (!supabase) {
+        throw new Error('Database connection unavailable.');
+      }
+      const { data, error } = await supabase.rpc('request_withdrawal', {
+        p_method: method,
+        p_phone: phone,
+        p_amount: amount
+      });
+      if (error) {
+        throw new Error(error.message || 'Withdrawal request failed.');
+      }
+      return data;
     },
 
     // Fetch user's real completed/pending/chargeback transactions from Supabase

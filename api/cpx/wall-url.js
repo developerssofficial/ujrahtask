@@ -9,12 +9,46 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const { user_id } = req.query;
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
 
-    if (!user_id || typeof user_id !== 'string' || user_id.trim() === '') {
-      return res.status(400).json({
+    if (!token) {
+      return res.status(401).json({
         success: false,
-        error: 'Missing or invalid user_id parameter. User must be authenticated.'
+        error: 'Authentication token required.'
+      });
+    }
+
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!supabaseUrl || !supabaseServiceKey) {
+      return res.status(500).json({
+        success: false,
+        error: 'Server Supabase configuration missing.'
+      });
+    }
+
+    // Verify Supabase JWT server-side so users cannot spoof another user's ID
+    const userRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
+      headers: {
+        'apikey': supabaseServiceKey,
+        'Authorization': `Bearer ${token}`
+      }
+    });
+
+    if (!userRes.ok) {
+      return res.status(401).json({
+        success: false,
+        error: 'Invalid or expired session token.'
+      });
+    }
+
+    const verifiedUser = await userRes.json();
+    const userId = verifiedUser && verifiedUser.id ? String(verifiedUser.id).trim() : '';
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        error: 'Unable to verify user identity.'
       });
     }
 
@@ -31,10 +65,10 @@ module.exports = async function handler(req, res) {
     // Generate MD5(user_id + "-" + CPX_SECURE_HASH) securely on the server
     const secureHash = crypto
       .createHash('md5')
-      .update(`${user_id.trim()}-${appSecureHash.trim()}`)
+      .update(`${userId}-${appSecureHash.trim()}`)
       .digest('hex');
 
-    const wallUrl = `https://offers.cpx-research.com/index.php?app_id=${encodeURIComponent(cpxAppId)}&ext_user_id=${encodeURIComponent(user_id.trim())}&secure_hash=${secureHash}`;
+    const wallUrl = `https://offers.cpx-research.com/index.php?app_id=${encodeURIComponent(cpxAppId)}&ext_user_id=${encodeURIComponent(userId)}&secure_hash=${secureHash}`;
 
     return res.status(200).json({
       success: true,

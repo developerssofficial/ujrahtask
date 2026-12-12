@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Handle Withdrawal Request
   if (withdrawForm) {
-    withdrawForm.addEventListener('submit', (e) => {
+    withdrawForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const phone = document.getElementById('withdraw-phone').value.trim();
       const amount = parseFloat(document.getElementById('withdraw-amount').value);
@@ -348,32 +348,44 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Process withdrawal
-      userWallet.available -= amount;
-      userWallet.withdrawn += amount;
-      if (currentUser) {
-        currentUser.balance = userWallet.available;
-        currentUser.withdrawn = userWallet.withdrawn;
-        localStorage.setItem('ujrah_user', JSON.stringify(currentUser));
+      const submitBtn = withdrawForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        if (window.ujrahAuth && window.ujrahAuth.requestWithdrawal) {
+          await window.ujrahAuth.requestWithdrawal(method, phone, amount);
+        }
+
+        // Update local UI state
+        userWallet.available -= amount;
+        userWallet.withdrawn += amount;
+        if (currentUser) {
+          currentUser.balance = userWallet.available;
+          currentUser.withdrawn = userWallet.withdrawn;
+          localStorage.setItem('ujrah_user', JSON.stringify(currentUser));
+        }
+        updateWalletUI();
+
+        if (payoutHistoryList) {
+          const emptyNotice = payoutHistoryList.querySelector('.empty-history-notice');
+          if (emptyNotice) emptyNotice.remove();
+
+          const maskedPhone = phone.substring(0, 3) + '***' + phone.substring(phone.length - 3);
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <span><i class="fa-solid fa-arrow-down text-emerald"></i> ${method} (${maskedPhone})</span>
+            <span class="text-gold font-bold">৳ ${amount.toFixed(2)} (যাচাই ও প্রক্রিয়াধীন)</span>
+          `;
+          payoutHistoryList.prepend(li);
+        }
+
+        withdrawForm.reset();
+        showToast(`উইথড্র রিকোয়েস্ট জমা হয়েছে! কোয়ালিটি যাচাই ও পর্যালোচনা শেষে ৳${amount.toFixed(2)} পাঠানো হবে।`, 'success');
+      } catch (err) {
+        showToast(err.message || 'উইথড্র রিকোয়েস্ট পাঠাতে সমস্যা হয়েছে।', 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-      updateWalletUI();
-
-      // Remove empty notice if present
-      if (payoutHistoryList) {
-        const emptyNotice = payoutHistoryList.querySelector('.empty-history-notice');
-        if (emptyNotice) emptyNotice.remove();
-
-        const maskedPhone = phone.substring(0, 3) + '***' + phone.substring(phone.length - 3);
-        const li = document.createElement('li');
-        li.innerHTML = `
-          <span><i class="fa-solid fa-arrow-down text-emerald"></i> ${method} (${maskedPhone})</span>
-          <span class="text-gold font-bold">৳ ${amount.toFixed(2)} (যাচাই ও প্রক্রিয়াধীন)</span>
-        `;
-        payoutHistoryList.prepend(li);
-      }
-
-      withdrawForm.reset();
-      showToast(`উইথড্র রিকোয়েস্ট জমা হয়েছে! কোয়ালিটি যাচাই ও পর্যালোচনা শেষে ৳${amount.toFixed(2)} পাঠানো হবে।`, 'success');
     });
   }
 
