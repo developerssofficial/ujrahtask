@@ -110,6 +110,83 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
+  const TASK_EN_MAP = {
+    'UT-101': {
+      title: 'Check Menu & Button Links on an Islamic Educational Website',
+      categoryLabel: 'Website Test',
+      time: '3 min',
+      desc: 'Browse the partner education portal and verify whether the 5 homepage links redirect properly with no 404 errors.',
+      steps: [
+        'Visit the provided website link and open the homepage.',
+        'Click the "Courses", "Blog", and "Contact" buttons to verify page loads.',
+        'Scroll to the footer and submit a screenshot or link of your browsing history.'
+      ]
+    },
+    'UT-102': {
+      title: 'Spelling Check & Proofreading of 3 Pages of a Bangla Islamic Book',
+      categoryLabel: 'Data Entry & Proofread',
+      time: '5 min',
+      desc: 'Review 3 short typed paragraphs for conjuncts and spelling accuracy, identify errors, and provide the correct spelling.',
+      steps: [
+        'Open our Google Doc view link and read the paragraphs carefully.',
+        'Find any spelling mistakes and write the corrections in the submission box below.',
+        'Double-check your entries and click "Submit Proof".'
+      ]
+    },
+    'CPX-804': {
+      title: 'Daily Lifestyle & Online Shopping Market Research Survey',
+      categoryLabel: 'Survey (Coming Soon)',
+      time: '4 min',
+      desc: 'Share your feedback in an international brand market research survey. Automatic postback credit upon valid completion.',
+      steps: [
+        'Click "Start Survey" to open the offerwall.',
+        'Answer all questions honestly and accurately.',
+        'Your balance will update directly from the partner server upon completion.'
+      ]
+    },
+    'UT-104': {
+      title: 'Report UI Bugs on an Android Learning App',
+      categoryLabel: 'App Test',
+      time: '4 min',
+      desc: 'Test a free study app from the Play Store and report any clipped buttons or text issues in our internal form.',
+      steps: [
+        'Open the app and test the registration and profile pages.',
+        'Check for any layout, button, or menu issues inside the app.',
+        'Submit a screenshot of any issue along with your phone model in the submission box.'
+      ]
+    },
+    'LT-209': {
+      title: 'Consumer Technology & Digital Service Opinion Poll',
+      categoryLabel: 'Survey (Coming Soon)',
+      time: '3 min',
+      desc: 'Short research poll on digital service usage. Complete honestly without using any proxy or VPN.',
+      steps: [
+        'Enter the offerwall page and select the designated survey.',
+        'Answer the screening questions accurately to complete the poll.',
+        'Once postback is confirmed, the reward will be added to your balance.'
+      ]
+    },
+    'UT-106': {
+      title: 'Verify Categories & Tags for 50 E-Commerce Products',
+      categoryLabel: 'Data Entry',
+      time: '7 min',
+      desc: 'Verify whether the assigned categories (Grocery, Spices, Baby Care) match 50 daily essential product names.',
+      steps: [
+        'Open the provided spreadsheet link.',
+        'Select the appropriate category from the dropdown for each item.',
+        'Submit the sheet view link in the submission box below once done.'
+      ]
+    }
+  };
+
+  function isEnglish() {
+    return window.ujrahI18n && window.ujrahI18n.getLang() === 'en';
+  }
+
+  function tr(bnText) {
+    return window.ujrahI18n ? window.ujrahI18n.t(bnText) : bnText;
+  }
+
   let selectedTask = null;
   let currentFilter = 'all';
 
@@ -168,14 +245,14 @@ document.addEventListener('DOMContentLoaded', () => {
         navAuthActions.innerHTML = `
           <div class="wallet-pill" id="wallet-pill-trigger" style="cursor: pointer;">
             <i class="fa-solid fa-wallet text-gold"></i>
-            <span class="wallet-label">ব্যালেন্স:</span>
+            <span class="wallet-label">${tr('ব্যালেন্স:')}</span>
             <span class="wallet-amount" id="user-balance">৳ ${userWallet.available.toFixed(2)}</span>
-            <button class="btn-quick-withdraw" title="উইথড্র করুন">টাকা তুলুন (মিনিমাম ৳৫০)</button>
+            <button class="btn-quick-withdraw" title="${isEnglish() ? 'Withdraw' : 'উইথড্র করুন'}">${tr('টাকা তুলুন (মিনিমাম ৳৫০)')}</button>
           </div>
           <div class="user-profile-badge" style="display: flex; align-items: center; gap: 8px;">
             <div class="avatar"><i class="fa-solid fa-user-check"></i></div>
-            <span class="username" style="font-weight: 600; color: #fff;">${currentUser.name || 'আমার অ্যাকাউন্ট'}</span>
-            <button id="btn-logout" title="লগআউট" style="background: transparent; border: none; color: var(--text-dim); cursor: pointer; padding: 4px; font-size: 0.9rem;"><i class="fa-solid fa-right-from-bracket"></i></button>
+            <span class="username" style="font-weight: 600; color: #fff;">${currentUser.name || tr('আমার অ্যাকাউন্ট')}</span>
+            <button id="btn-logout" title="${tr('লগআউট')}" style="background: transparent; border: none; color: var(--text-dim); cursor: pointer; padding: 4px; font-size: 0.9rem;"><i class="fa-solid fa-right-from-bracket"></i></button>
           </div>
         `;
         // Reattach listeners
@@ -189,8 +266,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } else {
         navAuthActions.innerHTML = `
-          <a href="login.html" class="btn btn-glass" style="padding: 7px 16px; font-size: 0.88rem;"><i class="fa-solid fa-right-to-bracket"></i> লগইন</a>
-          <a href="signup.html" class="btn btn-primary" style="padding: 7px 16px; font-size: 0.88rem;"><i class="fa-solid fa-user-plus"></i> সাইন আপ</a>
+          <a href="login.html" class="btn btn-glass" style="padding: 7px 16px; font-size: 0.88rem;"><i class="fa-solid fa-right-to-bracket"></i> ${tr('লগইন')}</a>
+          <a href="signup.html" class="btn btn-primary" style="padding: 7px 16px; font-size: 0.88rem;"><i class="fa-solid fa-user-plus"></i> ${tr('সাইন আপ')}</a>
         `;
       }
     }
@@ -251,34 +328,41 @@ document.addEventListener('DOMContentLoaded', () => {
       tasksContainer.innerHTML = `
         <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
           <i class="fa-solid fa-folder-open" style="font-size: 2.5rem; margin-bottom: 12px; color: var(--emerald);"></i>
-          <p>এই ক্যাটাগরিতে বর্তমানে কোনো কাজ খালি নেই। অন্য ক্যাটাগরি চেক করুন।</p>
+          <p>${tr('এই ক্যাটাগরিতে বর্তমানে কোনো কাজ খালি নেই। অন্য ক্যাটাগরি চেক করুন।')}</p>
         </div>
       `;
       return;
     }
 
+    const en = isEnglish();
     filtered.forEach(task => {
+      const enData = en ? TASK_EN_MAP[task.taskId] : null;
+      const categoryLabel = enData ? enData.categoryLabel : task.categoryLabel;
+      const title = enData ? enData.title : task.title;
+      const desc = enData ? enData.desc : task.desc;
+      const time = enData ? enData.time : task.time;
+
       const card = document.createElement('div');
       card.className = 'task-card';
       card.innerHTML = `
         <div>
           <div class="task-top">
             <div>
-              <span class="task-category-badge">${task.categoryLabel}</span>
+              <span class="task-category-badge">${categoryLabel}</span>
               <span class="task-provider-badge"><i class="fa-solid fa-shield-halal text-emerald"></i> ${task.provider}</span>
             </div>
             <span class="task-payout">৳ ${task.reward.toFixed(2)}</span>
           </div>
-          <h3 class="task-title">${task.title}</h3>
-          <p class="task-desc">${task.desc}</p>
+          <h3 class="task-title">${title}</h3>
+          <p class="task-desc">${desc}</p>
         </div>
         <div class="task-footer">
           <div class="task-meta-info">
             <span class="task-id-badge"><i class="fa-solid fa-hashtag"></i> ${task.taskId}</span>
-            <span><i class="fa-regular fa-clock"></i> ${task.time}</span>
+            <span><i class="fa-regular fa-clock"></i> ${time}</span>
           </div>
           <button class="btn-start-task" data-id="${task.id}">
-            <i class="fa-solid fa-play"></i> শুরু করুন
+            <i class="fa-solid fa-play"></i> ${tr('শুরু করুন')}
           </button>
         </div>
       `;
@@ -306,9 +390,10 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedTask = tasks.find(t => t.id === taskId);
     if (!selectedTask || !taskModal) return;
 
-    document.getElementById('modal-task-title').textContent = selectedTask.title;
+    const enData = isEnglish() ? TASK_EN_MAP[selectedTask.taskId] : null;
+    document.getElementById('modal-task-title').textContent = enData ? enData.title : selectedTask.title;
     document.getElementById('modal-task-reward').innerHTML = `<i class="fa-solid fa-coins"></i> ৳ ${selectedTask.reward.toFixed(2)}`;
-    document.getElementById('modal-task-time').innerHTML = `<i class="fa-regular fa-clock"></i> ${selectedTask.time}`;
+    document.getElementById('modal-task-time').innerHTML = `<i class="fa-regular fa-clock"></i> ${enData ? enData.time : selectedTask.time}`;
     
     const modalTaskId = document.getElementById('modal-task-id');
     if (modalTaskId) {
@@ -316,8 +401,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const stepsContainer = document.getElementById('modal-task-steps');
+    const stepsList = enData ? enData.steps : selectedTask.steps;
     let stepsHTML = '<ol>';
-    selectedTask.steps.forEach(step => {
+    stepsList.forEach(step => {
       stepsHTML += `<li>${step}</li>`;
     });
     stepsHTML += '</ol>';
@@ -737,4 +823,13 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => toast.remove(), 300);
     }, 4000);
   }
+
+  // Re-render dynamic UI when language changes
+  document.addEventListener('ujrah:langchange', () => {
+    updateAuthHeader();
+    if (tasksContainer) {
+      renderTasks();
+    }
+    renderCPXSurveyWall();
+  });
 });
