@@ -252,6 +252,8 @@
     'মেসেজ পাঠান': 'Send Message',
     '<strong>সঞ্জীব সরকার (Sanjib Sarker)</strong><br>ব্যক্তিমালিকানাধীন ডিজিটাল পাবলিশার<br><span style="font-size: 0.8rem; color: var(--text-dim);">e-TIN Ref: 749215839211 (কর অঞ্চল ১১, ঢাকা)</span>':
       '<strong>Sanjib Sarker</strong><br>Sole Proprietorship Digital Publisher<br><span style="font-size: 0.8rem; color: var(--text-dim);">e-TIN Ref: 749215839211 (Tax Zone 11, Dhaka)</span>',
+    '+৮৮০ ১৭১২-৮৯৪৫২১<br><span style="font-size: 0.8rem; color: var(--text-dim);">শনিবার - বৃহস্পতিবার (সকাল ১০টা - সন্ধ্যা ৭টা)</span>':
+      '+880 1712-894521<br><span style="font-size: 0.8rem; color: var(--text-dim);">Saturday - Thursday (10:00 AM - 7:00 PM)</span>',
     '+৮৮০ ১৩৩৬৪ ১০৫৮৪<br><span style="font-size: 0.8rem; color: var(--text-dim);">শনিবার - বৃহস্পতিবার (সকাল ১০টা - সন্ধ্যা ৭টা)</span>':
       '+880 13364 10584<br><span style="font-size: 0.8rem; color: var(--text-dim);">Saturday - Thursday (10:00 AM - 7:00 PM)</span>',
     'বার্তা পাঠান': 'Send a Message',
@@ -269,6 +271,55 @@
     'সাধারণ জিজ্ঞাসা ও <span class="gradient-text">উত্তর (FAQ)</span>': 'Frequently Asked <span class="gradient-text">Questions (FAQ)</span>',
     'যোগাযোগ ও <span class="gradient-text">সাপোর্ট</span>': 'Contact & <span class="gradient-text">Support</span>',
     'ব্যবহারের <span class="gradient-text">শর্তাবলী</span>': 'Terms of <span class="gradient-text">Service</span>',
+    'ব্যবহারের <span class="gradient-text">শর্তাবলী ও নিয়মাবলী</span>': 'Terms of <span class="gradient-text">Service & Rules</span>',
+    'UjrahTask প্ল্যাটফর্ম ব্যবহারের পূর্বে নিয়মাবলী মনোযোগ সহকারে পড়ুন।':
+      'Please read the terms and rules carefully before using the UjrahTask platform.',
+    '<strong>সর্বশেষ আপডেট:</strong> ১৮ অক্টোবর, ২০২৬': '<strong>Last Updated:</strong> October 18, 2026',
+    'UjrahTask (www.ujrahtask.dev.cv) ব্যবহারের মাধ্যমে আপনি নিম্নলিখিত শর্তাবলী এবং নিয়মাবলীর সাথে সম্পূর্ণরূপে সম্মতি জ্ঞাপন করছেন।':
+      'By using UjrahTask (www.ujrahtask.dev.cv), you fully agree to the following terms and conditions.',
+    '১. একাউন্ট ও যোগ্যতা': '1. Account & Eligibility',
+    'ব্যবহারকারীকে অবশ্যই প্রকৃত ব্যক্তি হতে হবে। একজন ব্যক্তির জন্য কেবল <strong>একটিমাত্র একাউন্ট</strong> অনুমোদিত।':
+      'Users must be real individuals. Only <strong>one account</strong> per person is permitted.',
+    'একই ডিভাইস, আইপি (IP) বা পরিবারের সদস্যদের নামে একাধিক একাউন্ট খুলে কাজ করার চেষ্টা করা সম্পূর্ণ নিষিদ্ধ।':
+      'Creating or operating multiple accounts on the same device, IP, or under family members’ names is strictly prohibited.',
+    'নিবন্ধন করার সময় সঠিক নাম, সক্রিয় মোবাইল নম্বর (বিকাশ/নগদ) ও যোগাযোগের তথ্য প্রদান করতে হবে।':
+      'You must provide your accurate name, active mobile number (bKash/Nagad), and contact details during registration.',
+    '২. নিষিদ্ধ কার্যকলাপ ও অ্যান্টি-ফ্রড নীতি': '2. Prohibited Activities & Anti-Fraud Policy',
+    'নিম্নলিখিত কার্যকলাপ চিহ্নিত হলে একাউন্টটি কোনো নোটিশ ছাড়াই সাথে সাথে স্থায়ীভাবে ব্যান করা হবে এবং সমস্ত ব্যালেন্স বাতিল হবে:':
+      'If any of the following activities are detected, your account will be permanently banned immediately without notice and all balances forfeited:',
+    'ভুয়া স্ক্রিনশট, এডিটেড ছবি বা অন্যের প্রমাণ নিজের বলে জমা দেওয়া।':
+      'Submitting fake screenshots, edited images, or someone else’s proof as your own.',
+    'কোনো টাস্ক সম্পন্ন না করেই সাবমিট বাটন ক্লিক করে প্রতারণামূলক প্রুফ দাখিল করা।':
+      'Clicking submit without completing a task or submitting fraudulent proof.',
+    'বট, স্বয়ংক্রিয় ব্রাউজার টুলস বা ক্লিকফার্মের মাধ্যমে টাস্ক করা।':
+      'Completing tasks using bots, automated browser tools, or click farms.',
+    'ইনসেন্টিভাইজড বা ফেক অ্যাপ রিভিউ দেওয়া যা থার্ড-পার্টি প্ল্যাটফর্মের নিয়মের পরিপন্থী।':
+      'Posting incentivized or fake app reviews that violate third-party platform policies.',
+    '৩. অফারওয়াল (Offerwall) ও পোস্টব্যাক নিয়মাবলী': '3. Offerwall & Postback Rules',
+    'আমাদের প্ল্যাটফর্মে সরাসরি মাইক্রোটাস্কের পাশাপাশি শীর্ষস্থানীয় আন্তর্জাতিক অফারওয়াল প্রোভাইডারদের (যেমন: <strong>Lootably, CPX Research</strong>) সার্ভিসসমূহ ইন্টিগ্রেশন প্রক্রিয়াধীন রয়েছে এবং নেটওয়ার্কের চূড়ান্ত অনুমোদনের পর উন্মুক্ত করা হবে।':
+      'Alongside direct microtasks, services from leading global offerwall providers (such as <strong>Lootably, CPX Research</strong>) are under integration and will launch upon final network approval.',
+    'পার্টনার সার্ভার থেকে সার্ভার-টু-সার্ভার (S2S) পোস্টব্যাকের মাধ্যমে কাজ সম্পন্ন হওয়ার নিশ্চিত তথ্য পাওয়ার পরই ব্যালেন্সে ক্রেডিট যুক্ত হবে।':
+      'Rewards are credited to your balance only after confirmed completion via server-to-server (S2S) postback from the partner server.',
+    '<strong>বিজ্ঞাপক চার্জব্যাক ও রিভার্সাল:</strong> যদি কোনো বিজ্ঞাপক জালিয়াতি, অসম্পূর্ণ উত্তর বা ইনভ্যালিড ট্রাফিকের কারণে অফারটি বাতিল করে, তবে উক্ত অফারের ব্যালেন্স স্বয়ংক্রিয়ভাবে অ্যাকাউন্ট থেকে কেটে নেওয়া হবে।':
+      '<strong>Advertiser Chargeback & Reversal:</strong> If an advertiser cancels an offer due to fraud, incomplete responses, or invalid traffic, the corresponding reward will be automatically deducted.',
+    '৪. টাস্ক যাচাইকরণ ও ৭-১৪ দিন হোল্ড পলিসি': '4. Task Verification & 7–14 Day Hold Policy',
+    '<strong>যাচাইকরণ প্রক্রিয়া:</strong> জমা দেওয়া প্রতিটি কাজের প্রমাণপত্র বিজ্ঞাপক ও নেটওয়ার্ক দ্বারা ম্যানুয়ালি ও সিস্টেমের মাধ্যমে পরীক্ষা করা হয়।':
+      '<strong>Verification Process:</strong> Every submitted task proof is reviewed manually and systematically by advertisers and networks.',
+    '<strong>৭-১৪ দিন হোল্ড পিরিয়ড:</strong> বিজ্ঞাপকের কোয়ালিটি অডিট ও ট্র্যাকিং চার্জব্যাক রোধে পেমেন্ট অনুমোদনের জন্য <strong>৭ থেকে ১৪ দিন পর্যন্ত হোল্ড</strong> থাকতে পারে।':
+      '<strong>7–14 Day Hold Period:</strong> Payment approval may be subject to a <strong>7 to 14 day hold</strong> for advertiser quality audits and chargeback prevention.',
+    '<strong>উইথড্র সীমা ও মাধ্যম:</strong> ব্যালেন্সে ন্যূনতম <strong>৳ ৫০.০০</strong> জমলে তা বিকাশ, নগদ বা রকেটে উত্তোলনের আবেদন করা যায়।':
+      '<strong>Withdrawal Limit & Methods:</strong> Once your balance reaches at least <strong>৳ 50.00</strong>, you can request a withdrawal via bKash, Nagad, or Rocket.',
+    '৫. শরিয়াহ ও নৈতিক কাজের অঙ্গীকার': '5. Shariah & Ethical Work Commitment',
+    'আমরা ইসলামী শরিয়াহ ও নৈতিক ব্যবসার মূলনীতি অনুসরণ করে পরিচালিত হই। জুয়া, বাজি, ক্যাসিনো, সুদ কিংবা অশালীন কোনো কার্যকলাপ এই প্ল্যাটফর্মে নিষিদ্ধ।':
+      'We operate in accordance with Islamic Shariah and ethical business principles. Gambling, betting, casinos, interest, or indecent activities are strictly prohibited.',
+    '৬. প্রাতিষ্ঠানিক পরিচয় ও বিরোধ নিষ্পত্তি': '6. Business Identity & Dispute Resolution',
+    '<strong>প্ল্যাটফর্ম:</strong> UjrahTask Digital Platform': '<strong>Platform:</strong> UjrahTask Digital Platform',
+    '<strong>মালিক ও প্রকাশক:</strong> সঞ্জীব সরকার (Sanjib Sarker), একক ডিজিটাল প্রকাশক (e-TIN Ref: 749215839211, কর অঞ্চল ১১, ঢাকা)':
+      '<strong>Owner & Publisher:</strong> Sanjib Sarker, Sole Digital Publisher (e-TIN Ref: 749215839211, Tax Zone 11, Dhaka)',
+    '<strong>অপারেশনাল অফিস:</strong> হাউজ ১৪, রোড ৫, ব্লক সি, মিরপুর-১০, ঢাকা-১২১৬, বাংলাদেশ।':
+      '<strong>Operational Office:</strong> House 14, Road 5, Block C, Mirpur-10, Dhaka-1216, Bangladesh.',
+    'যেকোনো বিরোধ, অনুসন্ধান বা আইনি যোগাযোগের জন্য ইমেইল করুন: <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>।':
+      'For any disputes, inquiries, or legal correspondence, please email: <a href="mailto:sanjibsarker9250@gmail.com" class="text-emerald">sanjibsarker9250@gmail.com</a>.',
     'প্রাইভেসি <span class="gradient-text">পলিসি</span>': 'Privacy <span class="gradient-text">Policy</span>',
 
     // Footer
