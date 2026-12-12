@@ -10,174 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
     withdrawn: currentUser ? (currentUser.withdrawn || 0.0) : 0.0
   };
 
-  // 100% Compliant & Safe Tasks List (No incentivized ratings, no policy-violating tasks)
-  let tasks = [
-    {
-      id: 1,
-      taskId: 'UT-101',
-      provider: 'Ujrah Direct',
-      title: 'একটি শিক্ষণীয় ইসলামিক ওয়েবসাইটের মেনু ও বাটন লিঙ্ক পরীক্ষা',
-      category: 'app',
-      categoryLabel: 'ওয়েবসাইট টেস্ট',
-      reward: 18.0,
-      time: '৩ মিনিট',
-      desc: 'পার্টনার শিক্ষা পোর্টাল ব্রাউজ করে হোমপেজের ৫টি লিঙ্ক সঠিক পেজে রিডাইরেক্ট হচ্ছে কিনা এবং কোনো ৪০৪ ত্রুটি আছে কিনা যাচাই করুন।',
-      steps: [
-        'প্রদত্ত ওয়েবসাইটের লিঙ্কে ভিজিট করে হোমপেজ ওপেন করুন।',
-        'উপরে থাকা "কোর্সসমূহ", "ব্লগ" ও "যোগাযোগ" বাটনে ক্লিক করে পেজ লোড নিশ্চিত করুন।',
-        'পেজের নিচের ফুটারে স্ক্রল করে আপনার ব্রাউজিং হিস্ট্রির স্ক্রিনশট বা লিঙ্ক সাবমিট করুন।'
-      ]
-    },
-    {
-      id: 2,
-      taskId: 'UT-102',
-      provider: 'Ujrah Direct',
-      title: 'একটি বাংলা ইসলামিক বইয়ের ৩ পৃষ্ঠার বানান পরীক্ষা ও প্রুফরিডিং',
-      category: 'data',
-      categoryLabel: 'ডাটা এন্ট্রি ও প্রুফরিড',
-      reward: 25.0,
-      time: '৫ মিনিট',
-      desc: 'টাইপকৃত ৩টি ছোট অনুচ্ছেদের যুক্তবর্ণ ও বানান নির্ভুল কিনা তা যাচাই করে ভুলগুলো চিহ্নিত করে সঠিক বানান লিখে দিন।',
-      steps: [
-        'আমাদের গুগল ডক ভিউ লিঙ্ক ওপেন করুন এবং অনুচ্ছেদটি মনোযোগ দিয়ে পড়ুন।',
-        'ভুল বানানগুলো খুঁজে বের করে সঠিক বানানটি নিচে সাবমিশন বক্সে লিখে দিন।',
-        'সব তথ্য যাচাই করে "প্রুফ সাবমিট" বাটনে ক্লিক করুন।'
-      ]
-    },
-    {
-      id: 3,
-      taskId: 'CPX-804',
-      provider: 'CPX Research',
-      title: 'দৈনন্দিন লাইফস্টাইল ও অনলাইন শপিং মার্কেট রিসার্চ সার্ভে',
-      category: 'survey',
-      categoryLabel: 'সার্ভে (শীঘ্রই আসছে)',
-      reward: 22.0,
-      time: '৪ মিনিট',
-      desc: 'আন্তর্জাতিক ব্র্যান্ডের মার্কেট রিসার্চ সার্ভেতে অংশ নিয়ে আপনার অভিমত দিন। সঠিক সম্পন্ন হলে স্বয়ংক্রিয় পোস্টব্যাক ক্রেডিট হবে।',
-      steps: [
-        '"সার্ভে শুরু করুন" বাটনে ক্লিক করে অফারওয়াল ওপেন করুন।',
-        'প্রদত্ত প্রশ্নাবলীর সত্য ও নিরপেক্ষ উত্তর দিন।',
-        'সার্ভে সম্পন্ন হওয়ার পর পার্টনার সার্ভার থেকে সরাসরি ব্যালেন্স আপডেট হবে।'
-      ]
-    },
-    {
-      id: 4,
-      taskId: 'UT-104',
-      provider: 'Ujrah Direct',
-      title: 'একটি অ্যান্ড্রয়েড লার্নিং অ্যাপের ইউজার ইন্টারফেস (UI) ত্রুটি রিপোর্ট',
-      category: 'app',
-      categoryLabel: 'অ্যাপ টেস্ট',
-      reward: 28.0,
-      time: '৪ মিনিট',
-      desc: 'প্লে-স্টোর থেকে একটি ফ্রি স্টাডি অ্যাপ টেস্ট করে এর ইন্টারফেসের কোনো বাটন বা টেক্সট কেটে যায় কিনা তা আমাদের ইন্টারনাল ফর্মে রিপোর্ট করুন।',
-      steps: [
-        'অ্যাপটি ওপেন করে রেজিস্ট্রেশন ও প্রোফাইল পেজ পরীক্ষা করুন।',
-        'অ্যাপের ভেতর কোনো বাটন বা মেনুতে সমস্যা থাকলে তা চিহ্নিত করুন।',
-        'সমস্যা থাকলে তার স্ক্রিনশট এবং ফোনের মডেল সাবমিশন বক্সে জমা দিন।'
-      ]
-    },
-    {
-      id: 5,
-      taskId: 'LT-209',
-      provider: 'Lootably',
-      title: 'কনজিউমার টেকনোলজি ও ডিজিটাল সার্ভিস মতামত পোল',
-      category: 'survey',
-      categoryLabel: 'সার্ভে (শীঘ্রই আসছে)',
-      reward: 15.0,
-      time: '৩ মিনিট',
-      desc: 'ডিজিটাল সার্ভিস ব্যবহার সম্পর্কিত ছোট রিসার্চ পোল। কোনো প্রকার প্রক্সি বা ভিপিএন ছাড়া সততার সাথে সম্পন্ন করুন।',
-      steps: [
-        'অফারওয়াল পেজে প্রবেশ করে নির্ধারিত সার্ভে নির্বাচন করুন।',
-        'স্ক্রিনিং প্রশ্নের সঠিক উত্তর দিয়ে পোল শেষ করুন।',
-        'পোস্টব্যাক নিশ্চিত হলে সিস্টেম থেকে ব্যালেন্সে অর্থ যুক্ত হবে।'
-      ]
-    },
-    {
-      id: 6,
-      taskId: 'UT-106',
-      provider: 'Ujrah Direct',
-      title: 'একটি ইকমার্স সাইটের ৫০টি পণ্যের সঠিক ক্যাটাগরি ও ট্যাগ যাচাই',
-      category: 'data',
-      categoryLabel: 'ডাটা এন্ট্রি',
-      reward: 35.0,
-      time: '৭ মিনিট',
-      desc: '৫০টি নিত্যপ্রয়োজনীয় পণ্যের নামের সাথে প্রদত্ত ক্যাটাগরি (মুদি, মসলা, বেবি কেয়ার) সঠিক আছে কিনা তা টিক মার্ক দিয়ে নিশ্চিত করুন।',
-      steps: [
-        'প্রদত্ত স্প্রেডশিট লিঙ্ক ওপেন করুন।',
-        'তালিকার প্রতিটি আইটেমের ক্যাটাগরি ড্রপডাউন থেকে নির্বাচন করুন।',
-        'কাজ সম্পন্ন হলে শিটের ভিউ লিঙ্ক নিচে সাবমিট বক্সে জমা দিন।'
-      ]
-    }
-  ];
+  // Direct microtasks list (populated from verified campaigns only)
+  let tasks = [];
 
-  const TASK_EN_MAP = {
-    'UT-101': {
-      title: 'Check Menu & Button Links on an Islamic Educational Website',
-      categoryLabel: 'Website Test',
-      time: '3 min',
-      desc: 'Browse the partner education portal and verify whether the 5 homepage links redirect properly with no 404 errors.',
-      steps: [
-        'Visit the provided website link and open the homepage.',
-        'Click the "Courses", "Blog", and "Contact" buttons to verify page loads.',
-        'Scroll to the footer and submit a screenshot or link of your browsing history.'
-      ]
-    },
-    'UT-102': {
-      title: 'Spelling Check & Proofreading of 3 Pages of a Bangla Islamic Book',
-      categoryLabel: 'Data Entry & Proofread',
-      time: '5 min',
-      desc: 'Review 3 short typed paragraphs for conjuncts and spelling accuracy, identify errors, and provide the correct spelling.',
-      steps: [
-        'Open our Google Doc view link and read the paragraphs carefully.',
-        'Find any spelling mistakes and write the corrections in the submission box below.',
-        'Double-check your entries and click "Submit Proof".'
-      ]
-    },
-    'CPX-804': {
-      title: 'Daily Lifestyle & Online Shopping Market Research Survey',
-      categoryLabel: 'Survey (Coming Soon)',
-      time: '4 min',
-      desc: 'Share your feedback in an international brand market research survey. Automatic postback credit upon valid completion.',
-      steps: [
-        'Click "Start Survey" to open the offerwall.',
-        'Answer all questions honestly and accurately.',
-        'Your balance will update directly from the partner server upon completion.'
-      ]
-    },
-    'UT-104': {
-      title: 'Report UI Bugs on an Android Learning App',
-      categoryLabel: 'App Test',
-      time: '4 min',
-      desc: 'Test a free study app from the Play Store and report any clipped buttons or text issues in our internal form.',
-      steps: [
-        'Open the app and test the registration and profile pages.',
-        'Check for any layout, button, or menu issues inside the app.',
-        'Submit a screenshot of any issue along with your phone model in the submission box.'
-      ]
-    },
-    'LT-209': {
-      title: 'Consumer Technology & Digital Service Opinion Poll',
-      categoryLabel: 'Survey (Coming Soon)',
-      time: '3 min',
-      desc: 'Short research poll on digital service usage. Complete honestly without using any proxy or VPN.',
-      steps: [
-        'Enter the offerwall page and select the designated survey.',
-        'Answer the screening questions accurately to complete the poll.',
-        'Once postback is confirmed, the reward will be added to your balance.'
-      ]
-    },
-    'UT-106': {
-      title: 'Verify Categories & Tags for 50 E-Commerce Products',
-      categoryLabel: 'Data Entry',
-      time: '7 min',
-      desc: 'Verify whether the assigned categories (Grocery, Spices, Baby Care) match 50 daily essential product names.',
-      steps: [
-        'Open the provided spreadsheet link.',
-        'Select the appropriate category from the dropdown for each item.',
-        'Submit the sheet view link in the submission box below once done.'
-      ]
-    }
-  };
+  const TASK_EN_MAP = {};
 
   function isEnglish() {
     return window.ujrahI18n && window.ujrahI18n.getLang() === 'en';
@@ -326,9 +162,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (filtered.length === 0) {
       tasksContainer.innerHTML = `
-        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+        <div style="grid-column: 1/-1; text-align: center; padding: 48px 24px; background: var(--bg-card); border: 1px dashed var(--border-subtle); border-radius: var(--radius-lg); color: var(--text-muted);">
           <i class="fa-solid fa-folder-open" style="font-size: 2.5rem; margin-bottom: 12px; color: var(--emerald);"></i>
-          <p>${tr('এই ক্যাটাগরিতে বর্তমানে কোনো কাজ খালি নেই। অন্য ক্যাটাগরি চেক করুন।')}</p>
+          <p style="max-width: 520px; margin: 0 auto;">${tr('বর্তমানে কোনো ডাইরেক্ট মাইক্রোটাস্ক নেই। নতুন ভেরিফাইড টাস্ক শীঘ্রই যুক্ত হবে — ততক্ষণ লাইভ সার্ভে ওয়াল ব্যবহার করতে পারেন।')}</p>
         </div>
       `;
       return;

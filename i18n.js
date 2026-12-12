@@ -213,6 +213,8 @@
     'শুরু করুন': 'Start Task',
     'এই ক্যাটাগরিতে বর্তমানে কোনো কাজ খালি নেই। অন্য ক্যাটাগরি চেক করুন।':
       'No tasks available in this category right now. Please check another category.',
+    'বর্তমানে কোনো ডাইরেক্ট মাইক্রোটাস্ক নেই। নতুন ভেরিফাইড টাস্ক শীঘ্রই যুক্ত হবে — ততক্ষণ লাইভ সার্ভে ওয়াল ব্যবহার করতে পারেন।':
+      'No direct microtasks available right now. New verified tasks will be added soon — in the meantime, you can use our live survey wall.',
     'টাস্ক শুরু করতে অনুগ্রহ করে প্রথমে লগইন বা সাইন আপ করুন।':
       'Please login or sign up first to start a task.',
     'সফলভাবে লগআউট হয়েছে': 'Logged out successfully',

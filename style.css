@@ -873,18 +873,30 @@ html[lang="en"] body {
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 14px;
+  align-items: end;
+}
+
+.form-row .form-group {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: flex-end;
 }
 
 .form-group label, .form-label {
   display: block;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-main);
   margin-bottom: 6px;
 }
 
 input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="search"],
 input[type="number"],
 input[type="url"],
 select,
@@ -899,6 +911,19 @@ textarea {
   font-size: 0.95rem;
   outline: none;
   transition: var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-dim);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 1000px #0b1117 inset;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 input:focus, select:focus, textarea:focus {
@@ -1496,4 +1521,8 @@ input:focus, select:focus, textarea:focus {
   .contact-grid { grid-template-columns: 1fr; }
   .legal-card { padding: 24px; }
   .auth-card { padding: 24px; }
+}
+
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; gap: 0; }
 }
