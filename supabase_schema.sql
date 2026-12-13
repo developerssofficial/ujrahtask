@@ -197,6 +197,10 @@ BEGIN
     RAISE EXCEPTION 'Invalid payment method';
   END IF;
 
+  IF p_phone IS NULL OR p_phone !~ '^01[3-9][0-9]{8}$' THEN
+    RAISE EXCEPTION 'Invalid Bangladeshi mobile number';
+  END IF;
+
   IF p_amount IS NULL OR p_amount < 50.00 THEN
     RAISE EXCEPTION 'Minimum withdrawal amount is 50.00 BDT';
   END IF;
