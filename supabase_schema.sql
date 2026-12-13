@@ -227,3 +227,98 @@ BEGIN
   );
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- 11. Real Direct Microtasks & Submissions (Managed from Supabase Dashboard)
+CREATE TABLE IF NOT EXISTS public.direct_tasks (
+  id BIGSERIAL PRIMARY KEY,
+  task_code TEXT UNIQUE NOT NULL,
+  provider TEXT DEFAULT 'Ujrah Direct' NOT NULL,
+  category TEXT NOT NULL CHECK (category IN ('app', 'survey', 'data')),
+  category_label_bn TEXT NOT NULL,
+  category_label_en TEXT NOT NULL,
+  title_bn TEXT NOT NULL,
+  title_en TEXT NOT NULL,
+  desc_bn TEXT NOT NULL,
+  desc_en TEXT NOT NULL,
+  reward_bdt NUMERIC(12, 2) NOT NULL CHECK (reward_bdt > 0),
+  time_bn TEXT DEFAULT '৫ মিনিট' NOT NULL,
+  time_en TEXT DEFAULT '5 min' NOT NULL,
+  steps_bn JSONB DEFAULT '[]'::jsonb NOT NULL,
+  steps_en JSONB DEFAULT '[]'::jsonb NOT NULL,
+  is_active BOOLEAN DEFAULT true NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
+);
+
+ALTER TABLE public.direct_tasks ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Anyone can view active direct tasks" ON public.direct_tasks;
+CREATE POLICY "Anyone can view active direct tasks"
+  ON public.direct_tasks FOR SELECT
+  USING (is_active = true);
+
+CREATE TABLE IF NOT EXISTS public.task_submissions (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  task_id BIGINT REFERENCES public.direct_tasks(id) ON DELETE CASCADE NOT NULL,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  proof_text TEXT NOT NULL,
+  proof_screenshot TEXT DEFAULT '',
+  reward_bdt NUMERIC(12, 2) NOT NULL,
+  status TEXT DEFAULT 'pending' NOT NULL CHECK (status IN ('pending', 'approved', 'rejected')),
+  created_at TIMESTAMPTZ DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+  UNIQUE(task_id, user_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_task_submissions_user_id ON public.task_submissions(user_id);
+ALTER TABLE public.task_submissions ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Users can view their own task submissions" ON public.task_submissions;
+CREATE POLICY "Users can view their own task submissions"
+  ON public.task_submissions FOR SELECT
+  USING (auth.uid() = user_id);
+
+CREATE OR REPLACE FUNCTION public.submit_direct_task(
+  p_task_id BIGINT,
+  p_proof_text TEXT,
+  p_proof_screenshot TEXT DEFAULT ''
+)
+RETURNS JSON AS $$
+DECLARE
+  v_user_id UUID := auth.uid();
+  v_reward NUMERIC(12, 2);
+  v_sub_id UUID;
+BEGIN
+  IF v_user_id IS NULL THEN
+    RAISE EXCEPTION 'Authentication required';
+  END IF;
+
+  IF p_proof_text IS NULL OR length(trim(p_proof_text)) < 3 THEN
+    RAISE EXCEPTION 'Valid proof details required';
+  END IF;
+
+  SELECT reward_bdt INTO v_reward
+  FROM public.direct_tasks
+  WHERE id = p_task_id AND is_active = true;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Task not found or inactive';
+  END IF;
+
+  INSERT INTO public.task_submissions (task_id, user_id, proof_text, proof_screenshot, reward_bdt, status)
+  VALUES (p_task_id, v_user_id, trim(p_proof_text), COALESCE(trim(p_proof_screenshot), ''), v_reward, 'pending')
+  RETURNING id INTO v_sub_id;
+
+  UPDATE public.profiles
+  SET pending_balance = pending_balance + v_reward,
+      updated_at = NOW()
+  WHERE id = v_user_id;
+
+  RETURN json_build_object(
+    'success', true,
+    'submission_id', v_sub_id,
+    'reward_bdt', v_reward
+  );
+EXCEPTION
+  WHEN unique_violation THEN
+    RAISE EXCEPTION 'You have already submitted proof for this task';
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;

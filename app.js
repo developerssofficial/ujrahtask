@@ -55,6 +55,30 @@ document.addEventListener('DOMContentLoaded', () => {
   updateWalletUI();
   if (tasksContainer) {
     renderTasks();
+    if (window.ujrahAuth && window.ujrahAuth.getDirectTasks) {
+      window.ujrahAuth.getDirectTasks().then(rows => {
+        if (Array.isArray(rows)) {
+          tasks = rows.map(r => ({
+            id: r.id,
+            taskId: r.task_code,
+            provider: r.provider || 'Ujrah Direct',
+            category: r.category,
+            categoryLabel: r.category_label_bn,
+            categoryLabelEn: r.category_label_en,
+            title: r.title_bn,
+            titleEn: r.title_en,
+            desc: r.desc_bn,
+            descEn: r.desc_en,
+            reward: Number(r.reward_bdt || 0),
+            time: r.time_bn,
+            timeEn: r.time_en,
+            steps: Array.isArray(r.steps_bn) ? r.steps_bn : [],
+            stepsEn: Array.isArray(r.steps_en) ? r.steps_en : []
+          }));
+          renderTasks();
+        }
+      });
+    }
   }
   renderCPXSurveyWall();
 
@@ -174,10 +198,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const en = isEnglish();
     filtered.forEach(task => {
       const enData = en ? TASK_EN_MAP[task.taskId] : null;
-      const categoryLabel = enData ? enData.categoryLabel : task.categoryLabel;
-      const title = enData ? enData.title : task.title;
-      const desc = enData ? enData.desc : task.desc;
-      const time = enData ? enData.time : task.time;
+      const categoryLabel = en ? (task.categoryLabelEn || (enData && enData.categoryLabel) || task.categoryLabel) : task.categoryLabel;
+      const title = en ? (task.titleEn || (enData && enData.title) || task.title) : task.title;
+      const desc = en ? (task.descEn || (enData && enData.desc) || task.desc) : task.desc;
+      const time = en ? (task.timeEn || (enData && enData.time) || task.time) : task.time;
 
       const card = document.createElement('div');
       card.className = 'task-card';
@@ -227,10 +251,11 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedTask = tasks.find(t => t.id === taskId);
     if (!selectedTask || !taskModal) return;
 
-    const enData = isEnglish() ? TASK_EN_MAP[selectedTask.taskId] : null;
-    document.getElementById('modal-task-title').textContent = enData ? enData.title : selectedTask.title;
+    const en = isEnglish();
+    const enData = en ? TASK_EN_MAP[selectedTask.taskId] : null;
+    document.getElementById('modal-task-title').textContent = en ? (selectedTask.titleEn || (enData && enData.title) || selectedTask.title) : selectedTask.title;
     document.getElementById('modal-task-reward').innerHTML = `<i class="fa-solid fa-coins"></i> ৳ ${selectedTask.reward.toFixed(2)}`;
-    document.getElementById('modal-task-time').innerHTML = `<i class="fa-regular fa-clock"></i> ${enData ? enData.time : selectedTask.time}`;
+    document.getElementById('modal-task-time').innerHTML = `<i class="fa-regular fa-clock"></i> ${en ? (selectedTask.timeEn || (enData && enData.time) || selectedTask.time) : selectedTask.time}`;
     
     const modalTaskId = document.getElementById('modal-task-id');
     if (modalTaskId) {
@@ -238,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const stepsContainer = document.getElementById('modal-task-steps');
-    const stepsList = enData ? enData.steps : selectedTask.steps;
+    const stepsList = en ? ((selectedTask.stepsEn && selectedTask.stepsEn.length) ? selectedTask.stepsEn : ((enData && enData.steps) || selectedTask.steps)) : selectedTask.steps;
     let stepsHTML = '<ol>';
     stepsList.forEach(step => {
       stepsHTML += `<li>${step}</li>`;
@@ -253,26 +278,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Submit Task Proof
   if (taskSubmitForm) {
-    taskSubmitForm.addEventListener('submit', (e) => {
+    taskSubmitForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!selectedTask) return;
 
       const proofText = document.getElementById('proof-text').value.trim();
+      const proofScreenshot = (document.getElementById('proof-screenshot')?.value || '').trim();
       if (!proofText) {
         showToast('অনুগ্রহ করে কাজের বিবরণ বা প্রমাণের প্রমাণ লিখুন', 'error');
         return;
       }
 
-      // Update user pending balance
-      userWallet.pending += selectedTask.reward;
-      if (currentUser) {
-        currentUser.pending = userWallet.pending;
-        localStorage.setItem('ujrah_user', JSON.stringify(currentUser));
-      }
-      updateWalletUI();
+      const submitBtn = taskSubmitForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
 
-      taskModal.classList.remove('active');
-      showToast(`আলহামদুলিল্লাহ! আপনার কাজ জমা হয়েছে। বিজ্ঞাপক পর্যালোচনার পর (৭-১৪ দিন) ৳${selectedTask.reward.toFixed(2)} ব্যালেন্সে যুক্ত হবে।`, 'success');
+      try {
+        if (window.ujrahAuth && window.ujrahAuth.submitDirectTask) {
+          await window.ujrahAuth.submitDirectTask(selectedTask.id, proofText, proofScreenshot);
+        }
+
+        // Update user pending balance
+        userWallet.pending += selectedTask.reward;
+        if (currentUser) {
+          currentUser.pending = userWallet.pending;
+          localStorage.setItem('ujrah_user', JSON.stringify(currentUser));
+        }
+        updateWalletUI();
+        loadAndRenderUserTransactions();
+
+        taskModal.classList.remove('active');
+        showToast(`আলহামদুলিল্লাহ! আপনার কাজ জমা হয়েছে। পর্যালোচনার পর ৳${selectedTask.reward.toFixed(2)} ব্যালেন্সে যুক্ত হবে।`, 'success');
+      } catch (err) {
+        showToast(err.message || 'প্রুফ সাবমিট করতে সমস্যা হয়েছে।', 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 
@@ -688,11 +728,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4000);
   }
 
-  // Load & Render User Transactions + Work Summary
+  // Load & Render User Transactions + Direct Task Submissions + Work Summary
   let cachedTransactions = [];
+  let cachedSubmissions = [];
   async function loadAndRenderUserTransactions() {
-    if (!currentUser || !window.ujrahAuth || !window.ujrahAuth.getTransactions) return;
-    cachedTransactions = await window.ujrahAuth.getTransactions();
+    if (!currentUser || !window.ujrahAuth) return;
+    if (window.ujrahAuth.getTransactions) {
+      cachedTransactions = await window.ujrahAuth.getTransactions();
+    }
+    if (window.ujrahAuth.getTaskSubmissions) {
+      cachedSubmissions = await window.ujrahAuth.getTaskSubmissions();
+    }
     renderUserWorkSummary();
     renderTransactionHistory();
   }
@@ -702,7 +748,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!summaryEl || !currentUser) return;
 
     const en = isEnglish();
-    const completedCount = cachedTransactions.filter(tx => tx.status !== 'chargeback').length;
+    const completedSurveys = cachedTransactions.filter(tx => tx.status !== 'chargeback').length;
+    const directSubs = cachedSubmissions.filter(s => s.status !== 'rejected').length;
+    const completedCount = completedSurveys + directSubs;
 
     summaryEl.style.display = 'block';
     summaryEl.innerHTML = `

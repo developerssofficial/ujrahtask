@@ -247,6 +247,64 @@
         console.error('[UjrahTask Transactions]: Exception:', e);
         return [];
       }
+    },
+
+    // Fetch active direct tasks from Supabase
+    getDirectTasks: async function() {
+      if (!supabase) return [];
+      try {
+        const { data, error } = await supabase
+          .from('direct_tasks')
+          .select('*')
+          .eq('is_active', true)
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          console.error('[UjrahTask Tasks]: Error fetching direct_tasks:', error);
+          return [];
+        }
+        return data || [];
+      } catch (e) {
+        console.error('[UjrahTask Tasks]: Exception:', e);
+        return [];
+      }
+    },
+
+    // Submit direct task proof via secure Supabase RPC
+    submitDirectTask: async function(taskId, proofText, proofScreenshot) {
+      if (!supabase) {
+        throw new Error('Database connection unavailable.');
+      }
+      const { data, error } = await supabase.rpc('submit_direct_task', {
+        p_task_id: taskId,
+        p_proof_text: proofText,
+        p_proof_screenshot: proofScreenshot || ''
+      });
+      if (error) {
+        throw new Error(error.message || 'Failed to submit task proof.');
+      }
+      return data;
+    },
+
+    // Fetch user's direct task submissions
+    getTaskSubmissions: async function() {
+      if (!supabase) return [];
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session || !session.user) return [];
+
+        const { data, error } = await supabase
+          .from('task_submissions')
+          .select('id, task_id, reward_bdt, status, created_at')
+          .eq('user_id', session.user.id)
+          .order('created_at', { ascending: false })
+          .limit(25);
+
+        if (error) return [];
+        return data || [];
+      } catch (e) {
+        return [];
+      }
     }
   };
 })();
