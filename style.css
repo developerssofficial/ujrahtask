@@ -1589,12 +1589,15 @@ input:focus, select:focus, textarea:focus {
   .hero-title { font-size: 2.3rem; }
   .page-title { font-size: 2rem; }
   .nav-links { display: none; }
-  .mobile-menu-btn { display: inline-flex; }
-  .nav-right { gap: 8px; }
-  .nav-actions { gap: 8px; }
-  .wallet-pill { padding: 5px 10px; gap: 5px; font-size: 0.8rem; }
-  .wallet-label, .btn-quick-withdraw, .user-profile-badge .username, .brand-tagline { display: none; }
-  .lang-btn { padding: 4px 8px; font-size: 0.72rem; }
+  .mobile-menu-btn { display: inline-flex; width: 34px; height: 34px; font-size: 0.95rem; }
+  .logo { gap: 8px; }
+  .logo-icon { width: 34px; height: 34px; font-size: 1rem; }
+  .brand-name { font-size: 1.1rem; }
+  .nav-right { gap: 6px; }
+  .nav-actions { gap: 6px; }
+  .wallet-pill { padding: 4px 8px; gap: 4px; font-size: 0.78rem; white-space: nowrap; }
+  .wallet-label, .btn-quick-withdraw, .user-profile-badge .username, .user-profile-badge .avatar, .brand-tagline { display: none; }
+  .lang-btn { padding: 4px 7px; font-size: 0.7rem; }
   .halal-card { padding: 24px; }
   .footer-content { grid-template-columns: 1fr; gap: 30px; }
   .tasks-grid { grid-template-columns: 1fr; }
