@@ -576,14 +576,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!email || !password) {
         if (alertBox) {
           alertBox.style.display = 'block';
-          alertBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> অনুগ্রহ করে ইমেইল ও পাসওয়ার্ড প্রদান করুন।';
+          alertBox.innerHTML = isEnglish()
+            ? '<i class="fa-solid fa-triangle-exclamation"></i> Please enter your email and password.'
+            : '<i class="fa-solid fa-triangle-exclamation"></i> অনুগ্রহ করে ইমেইল ও পাসওয়ার্ড প্রদান করুন।';
         }
         return;
       }
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> লগইন হচ্ছে...';
+        submitBtn.innerHTML = isEnglish()
+          ? '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...'
+          : '<i class="fa-solid fa-spinner fa-spin"></i> লগইন হচ্ছে...';
       }
 
       try {
@@ -596,7 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
           let matched = existingUsers.find(u => u.email === email || u.phone === email);
           userSession = matched || {
             id: 'usr_' + Date.now().toString(36),
-            name: email.split('@')[0] || 'ব্যবহারকারী',
+            name: email.split('@')[0] || 'User',
             email: email,
             phone: '01700000000',
             balance: 0.0,
@@ -607,19 +611,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         currentUser = userSession;
-        showToast('আলহামদুলিল্লাহ! সফলভাবে লগইন হয়েছে। ড্যাশবোর্ডে নিয়ে যাওয়া হচ্ছে...', 'success');
+        showToast(isEnglish() ? 'Logged in successfully! Redirecting to dashboard...' : 'আলহামদুলিল্লাহ! সফলভাবে লগইন হয়েছে। ড্যাশবোর্ডে নিয়ে যাওয়া হচ্ছে...', 'success');
         setTimeout(() => {
           window.location.href = 'tasks.html';
         }, 1000);
       } catch (err) {
         if (alertBox) {
           alertBox.style.display = 'block';
-          alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${err.message || 'লগইন ব্যর্থ হয়েছে। সঠিক তথ্য প্রদান করুন।'}`;
+          alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${err.message || (isEnglish() ? 'Login failed. Please check your credentials.' : 'লগইন ব্যর্থ হয়েছে। সঠিক তথ্য প্রদান করুন।')}`;
         }
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> লগইন করুন';
+          submitBtn.innerHTML = isEnglish()
+            ? '<i class="fa-solid fa-right-to-bracket"></i> Login'
+            : '<i class="fa-solid fa-right-to-bracket"></i> লগইন করুন';
         }
       }
     });
@@ -641,35 +647,42 @@ document.addEventListener('DOMContentLoaded', () => {
       if (password !== confirmPassword) {
         if (alertBox) {
           alertBox.style.display = 'block';
-          alertBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> পাসওয়ার্ড দুটি মেলেনি। অনুগ্রহ করে আবার যাচাই করুন।';
+          alertBox.innerHTML = isEnglish()
+            ? '<i class="fa-solid fa-triangle-exclamation"></i> Passwords do not match. Please try again.'
+            : '<i class="fa-solid fa-triangle-exclamation"></i> পাসওয়ার্ড দুটি মেলেনি। অনুগ্রহ করে আবার যাচাই করুন।';
         }
         return;
       }
 
-      if (phone.length < 11) {
+      const cleanPhone = phone.replace(/[\s-]/g, '');
+      if (!/^(?:\+?88)?01[3-9]\d{8}$/.test(cleanPhone)) {
         if (alertBox) {
           alertBox.style.display = 'block';
-          alertBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> সঠিক ১১ ডিজিটের মোবাইল নম্বর প্রদান করুন।';
+          alertBox.innerHTML = isEnglish()
+            ? '<i class="fa-solid fa-triangle-exclamation"></i> Please enter a valid 11-digit Bangladeshi mobile number (e.g., 017XXXXXXXX).'
+            : '<i class="fa-solid fa-triangle-exclamation"></i> সঠিক ১১ ডিজিটের বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)।';
         }
         return;
       }
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> অ্যাকাউন্ট তৈরি হচ্ছে...';
+        submitBtn.innerHTML = isEnglish()
+          ? '<i class="fa-solid fa-spinner fa-spin"></i> Creating account...'
+          : '<i class="fa-solid fa-spinner fa-spin"></i> অ্যাকাউন্ট তৈরি হচ্ছে...';
       }
 
       try {
         let newUser = null;
         if (window.ujrahAuth && window.ujrahAuth.isConfigured && window.ujrahAuth.isConfigured()) {
-          newUser = await window.ujrahAuth.signUp(email, password, name, phone);
+          newUser = await window.ujrahAuth.signUp(email, password, name, cleanPhone);
         } else {
           // Fallback local registration
           newUser = {
             id: 'usr_' + Date.now().toString(36) + Math.random().toString(36).substr(2, 5),
             name: name,
             email: email,
-            phone: phone,
+            phone: cleanPhone,
             password: password,
             balance: 0.0,
             pending: 0.0,
@@ -685,9 +698,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (newUser && newUser.needsEmailConfirmation) {
           if (alertBox) {
             alertBox.style.display = 'block';
-            alertBox.style.borderColor = 'rgba(16, 185, 129, 0.4)';
-            alertBox.style.background = 'rgba(16, 185, 129, 0.12)';
-            alertBox.style.color = '#a7f3d0';
+            alertBox.style.borderColor = 'var(--border-emerald)';
+            alertBox.style.background = 'var(--bg-mint)';
+            alertBox.style.color = 'var(--forest)';
             alertBox.innerHTML = isEnglish()
               ? '<i class="fa-solid fa-envelope-circle-check"></i> Account created! Please check your email inbox (or spam folder) and click the confirmation link before logging in.'
               : '<i class="fa-solid fa-envelope-circle-check"></i> অ্যাকাউন্ট তৈরি হয়েছে! অনুগ্রহ করে আপনার ইমেইল ইনবক্স (বা স্প্যাম ফোল্ডার) থেকে কনফার্মেশন লিংকে ক্লিক করে লগইন করুন।';
@@ -704,13 +717,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1200);
       } catch (err) {
         if (alertBox) {
+          const rawMsg = String(err.message || '');
+          let displayMsg = rawMsg || (isEnglish() ? 'Failed to create account.' : 'অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে।');
+          if (/rate limit/i.test(rawMsg)) {
+            displayMsg = isEnglish()
+              ? 'Too many signup attempts from this network. Please wait a few minutes and try again.'
+              : 'একসাথে অনেকগুলো সাইনআপ চেষ্টার কারণে সাময়িকভাবে সীমা পূর্ণ হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
+          }
           alertBox.style.display = 'block';
-          alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${err.message || 'অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে।'}`;
+          alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${displayMsg}`;
         }
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="fa-solid fa-user-plus"></i> অ্যাকাউন্ট তৈরি করুন';
+          submitBtn.innerHTML = isEnglish()
+            ? '<i class="fa-solid fa-check-circle"></i> Complete Registration'
+            : '<i class="fa-solid fa-check-circle"></i> অ্যাকাউন্ট সম্পূর্ণ করুন';
         }
       }
     });
