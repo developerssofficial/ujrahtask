@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="user-profile-badge" style="display: flex; align-items: center; gap: 8px;">
             <div class="avatar"><i class="fa-solid fa-user-check"></i></div>
-            <span class="username" style="font-weight: 600; color: #fff;">${currentUser.name || tr('আমার অ্যাকাউন্ট')}</span>
+            <span class="username" style="font-weight: 600; color: var(--forest);">${currentUser.name || tr('আমার অ্যাকাউন্ট')}</span>
             <button id="btn-logout" title="${tr('লগআউট')}" style="background: transparent; border: none; color: var(--text-dim); cursor: pointer; padding: 4px; font-size: 0.9rem;"><i class="fa-solid fa-right-from-bracket"></i></button>
           </div>
         `;
@@ -483,10 +483,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!currentUser) {
       wallArea.innerHTML = `
-        <div style="text-align: center; padding: 40px 20px; background: rgba(15, 23, 42, 0.5); border-radius: 12px; border: 1px dashed rgba(255, 255, 255, 0.12);">
-          <i class="fa-solid fa-lock" style="font-size: 2.2rem; color: #fbbf24; margin-bottom: 14px;"></i>
-          <h4 style="font-size: 1.15rem; margin-bottom: 8px; color: #fff;">${tr('সার্ভে ওয়ালে অংশ নিতে লগইন প্রয়োজন')}</h4>
-          <p style="color: var(--text-dim); max-width: 480px; margin: 0 auto 20px; font-size: 0.92rem; line-height: 1.5;">
+        <div style="text-align: center; padding: 36px 20px; background: var(--bg-mint); border-radius: 14px; border: 1px dashed var(--border-emerald);">
+          <i class="fa-solid fa-lock" style="font-size: 2.1rem; color: var(--forest); margin-bottom: 12px;"></i>
+          <h4 style="font-size: 1.15rem; margin-bottom: 8px; color: var(--forest);">${tr('সার্ভে ওয়ালে অংশ নিতে লগইন প্রয়োজন')}</h4>
+          <p style="color: var(--text-muted); max-width: 480px; margin: 0 auto 18px; font-size: 0.92rem; line-height: 1.5;">
             ${tr('CPX Research সার্ভে সম্পন্ন করে সঠিক পয়েন্ট ও অর্জিত অর্থ পাওয়ার জন্য আপনার ভেরিফাইড অ্যাকাউন্টে লগইন থাকা আবশ্যক।')}
           </p>
           <a href="login.html" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
@@ -788,18 +788,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     summaryEl.style.display = 'block';
     summaryEl.innerHTML = `
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.22); border-radius: 12px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px; background: var(--bg-mint); border: 1px solid var(--border-emerald); border-radius: 12px;">
         <div>
           <div style="font-size: 0.78rem; color: var(--text-muted);">${en ? 'Completed Surveys' : 'সম্পন্ন সার্ভে'}</div>
-          <div style="font-size: 1.25rem; font-weight: 800; color: #fff;">${completedCount}</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: var(--forest);">${completedCount}</div>
         </div>
         <div>
           <div style="font-size: 0.78rem; color: var(--text-muted);">${en ? 'Pending (Hold)' : 'যাচাই প্রক্রিয়াধীন'}</div>
-          <div style="font-size: 1.25rem; font-weight: 800; color: var(--gold);">৳ ${userWallet.pending.toFixed(2)}</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: #B45309;">৳ ${userWallet.pending.toFixed(2)}</div>
         </div>
         <div>
           <div style="font-size: 0.78rem; color: var(--text-muted);">${en ? 'Available Balance' : 'উত্তোলনযোগ্য ব্যালেন্স'}</div>
-          <div style="font-size: 1.25rem; font-weight: 800; color: var(--emerald);">৳ ${userWallet.available.toFixed(2)}</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: var(--forest-hover);">৳ ${userWallet.available.toFixed(2)}</div>
         </div>
         <div style="display: flex; align-items: center; justify-content: flex-end;">
           <button type="button" id="btn-refresh-work" class="btn btn-glass btn-sm" style="font-size: 0.8rem;">

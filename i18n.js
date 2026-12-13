@@ -37,6 +37,16 @@
       '<strong>Minimum withdrawal only ৳ 50.00</strong> via bKash, Nagad & Rocket (No hidden fees)',
     '<strong>স্বচ্ছতা নীতি:</strong> প্রতিটি টাস্ক বিজ্ঞাপক নেটওয়ার্ক দ্বারা পর্যবেক্ষণ করা হয়। ফেক প্রুফ বা ভিপিএন ব্যবহার করলে অ্যাকাউন্ট স্থায়ী ব্যান হবে।':
       '<strong>Transparency Policy:</strong> Every task is monitored by the advertiser network. Submitting fake proofs or using a VPN will result in a permanent ban.',
+    'সর্বনিম্ন উত্তোলন মাত্র': 'Minimum Withdrawal Only',
+    '৳ ৫০.০০': '৳ 50.00',
+    'কোনো হিডেন চার্জ নেই': 'No hidden fees',
+    '১. প্রমাণ জমা': '1. Submit Proof',
+    'আপনি': 'You',
+    '২. রিভিউ হোল্ড': '2. Review Hold',
+    '৭–১৪ দিন লাগতে পারে': 'May take 7–14 days',
+    '৩. অনুমোদনের পর': '3. After Approval',
+    'ওয়ালেটে যোগ': 'Added to Wallet',
+    'আজই আপনার প্রথম হালাল কাজ শুরু করুন': 'Start Your First Halal Task Today',
 
     // Halal 4-point section
     'আমাদের ৪-দফা হালাল প্রতিশ্রুতি': 'Our 4-Point Halal Commitment',
@@ -433,7 +443,7 @@
     document.title = lang === 'en' ? (TITLE_TRANSLATIONS[normalize(bnTitle)] || bnTitle) : bnTitle;
 
     // Translate matching elements (skip dynamic containers owned by app.js)
-    const selectors = 'h1, h2, h3, h4, p, a, button, span, label, li, option, .hero-badge, .step-number, .partner-logo, .badge-info-box, .badge-warning-box';
+    const selectors = 'h1, h2, h3, h4, p, a, button, span, label, li, option, strong, .hero-badge, .step-number, .partner-logo, .badge-info-box, .badge-warning-box, .hero-card-kicker, .hero-card-amount, .hero-card-sub, .cta-banner-title';
     document.querySelectorAll(selectors).forEach(el => {
       // Skip elements that contain other block/complex structure unless they are in TRANSLATIONS directly
       if (el.classList.contains('lang-btn')) return;
