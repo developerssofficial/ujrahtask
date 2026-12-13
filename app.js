@@ -1,5 +1,23 @@
 // UjrahTask - Production Platform Engine
 document.addEventListener('DOMContentLoaded', () => {
+  // Mobile Navigation Drawer Toggle
+  const navContainer = document.querySelector('.nav-container');
+  const navLinksEl = document.querySelector('.nav-links');
+  const navRightEl = document.querySelector('.nav-right');
+  if (navContainer && navLinksEl && navRightEl && !document.getElementById('mobile-menu-toggle')) {
+    const menuBtn = document.createElement('button');
+    menuBtn.type = 'button';
+    menuBtn.id = 'mobile-menu-toggle';
+    menuBtn.className = 'mobile-menu-btn';
+    menuBtn.setAttribute('aria-label', 'Toggle navigation menu');
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    navRightEl.appendChild(menuBtn);
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinksEl.classList.toggle('mobile-open');
+      menuBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+  }
+
   // Authentication State
   let currentUser = JSON.parse(localStorage.getItem('ujrah_user') || 'null');
 
