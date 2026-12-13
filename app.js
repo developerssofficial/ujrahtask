@@ -1,23 +1,5 @@
 // UjrahTask - Production Platform Engine
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile Navigation Drawer Toggle
-  const navContainer = document.querySelector('.nav-container');
-  const navLinksEl = document.querySelector('.nav-links');
-  const navRightEl = document.querySelector('.nav-right');
-  if (navContainer && navLinksEl && navRightEl && !document.getElementById('mobile-menu-toggle')) {
-    const menuBtn = document.createElement('button');
-    menuBtn.type = 'button';
-    menuBtn.id = 'mobile-menu-toggle';
-    menuBtn.className = 'mobile-menu-btn';
-    menuBtn.setAttribute('aria-label', 'Toggle navigation menu');
-    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    navRightEl.appendChild(menuBtn);
-    menuBtn.addEventListener('click', () => {
-      const isOpen = navLinksEl.classList.toggle('mobile-open');
-      menuBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
-    });
-  }
-
   // Authentication State
   let currentUser = JSON.parse(localStorage.getItem('ujrah_user') || 'null');
 
@@ -69,8 +51,42 @@ document.addEventListener('DOMContentLoaded', () => {
   const payoutHistoryList = document.getElementById('payout-history-list');
 
   // Initialize UI & Auth Header
+  initMobileNav();
   updateAuthHeader();
   updateWalletUI();
+
+  function initMobileNav() {
+    const navbar = document.querySelector('header.navbar');
+    const navLinks = document.querySelector('.nav-links');
+    const navRight = document.querySelector('.nav-right');
+    if (!navbar || !navLinks || !navRight || document.getElementById('mobile-menu-btn')) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'mobile-menu-btn';
+    btn.className = 'mobile-menu-btn';
+    btn.setAttribute('aria-label', 'Toggle navigation menu');
+    btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    navRight.appendChild(btn);
+
+    const drawer = document.createElement('div');
+    drawer.id = 'mobile-nav-drawer';
+    drawer.className = 'mobile-nav-drawer';
+    drawer.innerHTML = navLinks.innerHTML;
+    navbar.appendChild(drawer);
+
+    btn.addEventListener('click', () => {
+      const isOpen = drawer.classList.toggle('open');
+      btn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    drawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+  }
   if (tasksContainer) {
     renderTasks();
     if (window.ujrahAuth && window.ujrahAuth.getDirectTasks) {
