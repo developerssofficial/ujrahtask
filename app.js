@@ -422,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
       const liveBadge = document.getElementById('cpx-live-badge');
       if (liveBadge) {
-        liveBadge.innerHTML = `<i class="fa-solid fa-lock"></i> ${tr('লগইন প্রয়োজন')}`;
+        liveBadge.innerHTML = `<i class="fa-solid fa-clock"></i> ${tr('শীঘ্রই আসছে')}`;
         liveBadge.style.color = '#fbbf24';
         liveBadge.style.borderColor = 'rgba(245, 158, 11, 0.3)';
         liveBadge.style.background = 'rgba(245, 158, 11, 0.1)';

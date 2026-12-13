@@ -86,6 +86,9 @@
       'Complete every task according to the given guidelines. Rewards are credited after advertiser postback and review.',
     'আপকামিং অফারওয়াল সার্ভিসেস': 'Upcoming Offerwall Services',
     'অফারওয়াল ইন্টিগ্রেশন (শীঘ্রই চালু হচ্ছে)': 'Offerwall Integrations (Launching Soon)',
+    'CPX Research সার্ভে ওয়াল': 'CPX Research Survey Wall',
+    'CPX Research-এর সাথে পার্টনারশিপ ও চূড়ান্ত অনুমোদন প্রক্রিয়াধীন রয়েছে — শীঘ্রই লাইভ সার্ভে ওয়াল সবার জন্য উন্মুক্ত হবে।':
+      'Partnership and final approval with CPX Research are in progress — the live survey wall will open to everyone soon.',
     'CPX Research লাইভ সার্ভে ওয়াল': 'CPX Research Live Survey Wall',
     '<strong>গুরুত্বপূর্ণ সতকর্তা:</strong> কোনো ধরণের ভিপিএন/প্রক্সি দিয়ে কাজ জমা দিলে তা স্বয়ংক্রিয় অ্যালগরিদমে ধরা পড়বে এবং একাউন্ট সাথে সাথে ব্যান হবে। কাজ শেষে প্রমাণপত্র দিলে বিজ্ঞাপক ভেরিফিকেশন ও ট্র্যাকিং চার্জব্যাক রোধে ৭-১৪ দিন পর্যন্ত হোল্ড থাকতে পারে।':
       '<strong>Important Warning:</strong> Submitting tasks using any VPN/proxy will be detected by our automated anti-fraud system and result in an immediate ban. A 7–14 day hold may apply after submission for advertiser verification and chargeback prevention.',
