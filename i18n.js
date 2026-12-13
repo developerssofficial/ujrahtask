@@ -15,6 +15,8 @@
     'হালাল মাইক্রো-আর্নিং': 'Halal Micro-Earning',
     'হোম': 'Home',
     'টাস্কসমূহ': 'Tasks',
+    'নামাজের সময়': 'Prayer Times',
+    'নামাজের সময় (Prayer Times)': 'Prayer Times',
     'যেভাবে কাজ করে': 'How It Works',
     'প্রশ্নোত্তর (FAQ)': 'FAQ',
     'নিয়মাবলী': 'Terms',
@@ -447,7 +449,7 @@
     document.querySelectorAll(selectors).forEach(el => {
       // Skip elements that contain other block/complex structure unless they are in TRANSLATIONS directly
       if (el.classList.contains('lang-btn')) return;
-      if (el.closest('#nav-auth-actions, #tasks-container, #cpx-wall-render-area, #cpx-live-badge')) return;
+      if (el.closest('#nav-auth-actions, #tasks-container, #cpx-wall-render-area, #cpx-live-badge, #pt-schedule-grid')) return;
 
       if (!el.dataset.bnHtml) {
         el.dataset.bnHtml = el.innerHTML;

@@ -18,6 +18,7 @@
     { "source": "/signup", "destination": "/signup.html" },
     { "source": "/login", "destination": "/login.html" },
     { "source": "/tasks", "destination": "/tasks.html" },
+    { "source": "/prayer-times", "destination": "/prayer-times.html" },
     { "source": "/faq", "destination": "/faq.html" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/terms", "destination": "/terms.html" },

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prayer Times & Current Waqt | UjrahTask</title>
+  <meta name="description" content="Check accurate daily Salah (Namaz) times, Hijri date, and live current Waqt countdown on UjrahTask.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .waqt-hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1 1 340px;
+      max-width: 440px;
+    }
+    .waqt-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-mint);
+      color: var(--forest);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .waqt-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+    .waqt-name-big {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--forest);
+      line-height: 1.15;
+    }
+    .waqt-countdown-box {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .waqt-countdown-time {
+      font-family: var(--font-en), monospace;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+    .prayer-controls-bar {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .prayer-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 200px;
+      flex: 1 1 200px;
+    }
+    .prayer-control-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .prayer-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .prayer-card.active-waqt {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .prayer-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .prayer-card-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+    .prayer-card.active-waqt .prayer-card-name {
+      color: #FFFFFF;
+    }
+    .prayer-card-time {
+      font-family: var(--font-en), sans-serif;
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .prayer-card.active-waqt .prayer-card-time {
+      color: var(--gold);
+    }
+    .prayer-card-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .prayer-card.active-waqt .prayer-card-note {
+      color: var(--text-on-dark);
+    }
+    .waqt-badge-active {
+      background: var(--gold);
+      color: #1F1600;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-content">
+      <span><i class="fa-solid fa-shield-halal text-emerald"></i> নৈতিক ও হালাল উপার্জনের স্বচ্ছ প্ল্যাটফর্ম | প্রতিটি সঠিক কাজের জন্য সংরক্ষিত ন্যায্য পারিশ্রমিক</span>
+      <span class="badge-halal"><i class="fa-solid fa-check"></i> হালাল নীতিমালা অনুসরণীয়</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-coins"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Ujrah<span class="accent-text">Task</span></span>
+          <span class="brand-tagline">হালাল মাইক্রো-আর্নিং</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html"><i class="fa-solid fa-house"></i> হোম</a>
+        <a href="tasks.html"><i class="fa-solid fa-list-check"></i> টাস্কসমূহ</a>
+        <a href="prayer-times.html" class="active"><i class="fa-solid fa-mosque"></i> নামাজের সময়</a>
+        <a href="about.html"><i class="fa-solid fa-circle-info"></i> যেভাবে কাজ করে</a>
+        <a href="faq.html"><i class="fa-solid fa-circle-question"></i> প্রশ্নোত্তর (FAQ)</a>
+        <a href="terms.html"><i class="fa-solid fa-file-contract"></i> নিয়মাবলী</a>
+        <a href="contact.html"><i class="fa-solid fa-envelope"></i> যোগাযোগ</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-actions" id="nav-auth-actions">
+          <a href="login.html" class="btn btn-glass" style="padding: 7px 16px; font-size: 0.88rem;"><i class="fa-solid fa-right-to-bracket"></i> লগইন</a>
+          <a href="signup.html" class="btn btn-primary" style="padding: 7px 16px; font-size: 0.88rem;"><i class="fa-solid fa-user-plus"></i> সাইন আপ</a>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="en" title="Switch to English">EN</button>
+          <button type="button" class="lang-btn active" data-lang="bn" title="বাংলায় দেখুন">BN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-split">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <i class="fa-solid fa-mosque"></i> <span data-pt="hero-kicker">Daily Salah Schedule &amp; Live Waqt Tracker</span>
+        </div>
+        <h1 class="hero-title" style="font-size: 2.85rem;">
+          <span data-pt="hero-title-1">Prayer Times &amp;</span> <br>
+          <span class="gradient-text" data-pt="hero-title-2">Current Waqt</span>
+        </h1>
+        <p class="hero-subtitle" data-pt="hero-sub">
+          Stay mindful of your daily Salah while working on UjrahTask. View accurate prayer timings, the active Waqt, and a live countdown to the next prayer.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.92rem; color: var(--text-on-dark);">
+          <span><i class="fa-regular fa-calendar text-gold"></i> <strong id="pt-gregorian-date">Loading date...</strong></span>
+          <span>·</span>
+          <span><i class="fa-solid fa-moon text-gold"></i> <strong id="pt-hijri-date">Loading Hijri...</strong></span>
+        </div>
+      </div>
+
+      <div class="waqt-hero-card">
+        <div class="waqt-status-pill">
+          <span class="waqt-pulse-dot"></span>
+          <span data-pt="active-waqt-label">Current Active Waqt</span>
+        </div>
+        <div>
+          <div class="waqt-name-big" id="pt-current-waqt">Loading...</div>
+          <div style="font-size: 0.92rem; color: var(--text-muted);" id="pt-waqt-window">Checking schedule...</div>
+        </div>
+        <div class="waqt-countdown-box">
+          <div>
+            <div style="font-size: 0.78rem; color: var(--text-on-dark);" data-pt="next-prayer-label">Next Prayer</div>
+            <div style="font-size: 1.15rem; font-weight: 800;" id="pt-next-waqt">--</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.75rem; color: var(--text-on-dark);" data-pt="time-remaining-label">Starts in</div>
+            <div class="waqt-countdown-time" id="pt-countdown">--:--:--</div>
+          </div>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+          <span><i class="fa-solid fa-location-dot text-emerald"></i> <strong id="pt-location-label">Dhaka, Bangladesh</strong></span>
+          <span id="pt-local-clock">--:--:--</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Prayer Schedule Section -->
+  <section class="tasks-section" style="padding: 52px 0 76px;">
+    <div class="container">
+      <div class="prayer-controls-bar">
+        <div class="prayer-control-group">
+          <label for="pt-city-select"><i class="fa-solid fa-city"></i> <span data-pt="city-label">Select City</span></label>
+          <select id="pt-city-select">
+            <option value="Dhaka|Bangladesh">Dhaka, Bangladesh</option>
+            <option value="Chattogram|Bangladesh">Chattogram, Bangladesh</option>
+            <option value="Sylhet|Bangladesh">Sylhet, Bangladesh</option>
+            <option value="Rajshahi|Bangladesh">Rajshahi, Bangladesh</option>
+            <option value="Khulna|Bangladesh">Khulna, Bangladesh</option>
+            <option value="Barishal|Bangladesh">Barishal, Bangladesh</option>
+            <option value="Rangpur|Bangladesh">Rangpur, Bangladesh</option>
+            <option value="Mymensingh|Bangladesh">Mymensingh, Bangladesh</option>
+            <option value="Makkah|Saudi Arabia">Makkah, Saudi Arabia</option>
+            <option value="Madinah|Saudi Arabia">Madinah, Saudi Arabia</option>
+            <option value="London|United Kingdom">London, United Kingdom</option>
+            <option value="New York|United States">New York, United States</option>
+          </select>
+        </div>
+
+        <div class="prayer-control-group">
+          <label for="pt-school-select"><i class="fa-solid fa-book-open"></i> <span data-pt="madhhab-label">Asr Calculation (School)</span></label>
+          <select id="pt-school-select">
+            <option value="1" selected>Hanafi (Recommended for Bangladesh)</option>
+            <option value="0">Shafi / Maliki / Hanbali (Standard)</option>
+          </select>
+        </div>
+
+        <div>
+          <button type="button" id="pt-gps-btn" class="btn btn-primary" style="min-height: 44px;">
+            <i class="fa-solid fa-location-crosshairs"></i> <span data-pt="gps-btn">Use My Location</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="prayer-grid" id="pt-schedule-grid">
+        <!-- Populated by prayer-times.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-coins"></i></div>
+          <span class="brand-name">Ujrah<span class="accent-text">Task</span></span>
+        </div>
+        <p>সততা ও স্বচ্ছতার সাথে হালাল উপার্জনের সুযোগ তৈরি করাই আমাদের অঙ্গীকার। কোনো প্রকার প্রতারণা বা স্প্যাম সহ্য করা হয় না।</p>
+      </div>
+      <div class="footer-links">
+        <h4>কোম্পানি ও নীতিমালা</h4>
+        <a href="about.html">আমাদের সম্পর্কে ও নিয়ম</a>
+        <a href="prayer-times.html">নামাজের সময় (Prayer Times)</a>
+        <a href="faq.html">সাধারণ জিজ্ঞাসা (FAQ)</a>
+        <a href="terms.html">ব্যবহারের শর্তাবলী (Terms)</a>
+        <a href="privacy.html">প্রাইভেসি পলিসি (Privacy)</a>
+        <a href="contact.html">যোগাযোগ ও সাপোর্ট</a>
+      </div>
+      <div class="footer-payment">
+        <h4>সমর্থিত উত্তোলনের মাধ্যম</h4>
+        <div class="payment-badges">
+          <span class="pay-badge bkash">bKash</span>
+          <span class="pay-badge nagad">Nagad</span>
+          <span class="pay-badge rocket">Rocket</span>
+        </div>
+        <p class="hold-policy-footnote"><i class="fa-solid fa-clock-rotate-left"></i> টাস্ক ভেরিফাই হওয়ার পর পেমেন্ট, কোয়ালিটি যাচাইয়ে ৭-১৪ দিন হোল্ড থাকতে পারে।</p>
+        <p class="copy-text">&copy; ২০২৬ UjrahTask. সর্বস্বত্ব সংরক্ষিত।</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="prayer-times.js"></script>
+</body>
+</html>
