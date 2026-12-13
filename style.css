@@ -151,14 +151,15 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
 }
 
 .nav-links a {
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: var(--transition);
   display: flex;
   align-items: center;
@@ -1590,6 +1591,9 @@ input:focus, select:focus, textarea:focus {
   .nav-links { display: none; }
   .mobile-menu-btn { display: inline-flex; }
   .nav-right { gap: 8px; }
+  .nav-actions { gap: 8px; }
+  .wallet-pill { padding: 5px 10px; gap: 5px; font-size: 0.8rem; }
+  .wallet-label, .btn-quick-withdraw, .user-profile-badge .username, .brand-tagline { display: none; }
   .lang-btn { padding: 4px 8px; font-size: 0.72rem; }
   .halal-card { padding: 24px; }
   .footer-content { grid-template-columns: 1fr; gap: 30px; }
