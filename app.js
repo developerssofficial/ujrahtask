@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('modal-task-title').textContent = en ? (selectedTask.titleEn || (enData && enData.title) || selectedTask.title) : selectedTask.title;
     document.getElementById('modal-task-reward').innerHTML = `<i class="fa-solid fa-coins"></i> ৳ ${selectedTask.reward.toFixed(2)}`;
     document.getElementById('modal-task-time').innerHTML = `<i class="fa-regular fa-clock"></i> ${en ? (selectedTask.timeEn || (enData && enData.time) || selectedTask.time) : selectedTask.time}`;
-    
+
     const modalTaskId = document.getElementById('modal-task-id');
     if (modalTaskId) {
       modalTaskId.innerHTML = `<i class="fa-solid fa-hashtag"></i> ID: ${selectedTask.taskId}`;
@@ -473,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => window.location.href = 'login.html', 1000);
         return;
       }
-      showToast('আমরা Lootably ও CPX Research এর সাথে পার্টনারশিপের জন্য আবেদন প্রক্রিয়ায় আছি; চূড়ান্ত অনুমোদন পাওয়ার পর সার্ভিস চালু হবে।', 'success');
+      showToast('আমরা CPX Research-এর সাথে পার্টনারশিপ ও চূড়ান্ত অনুমোদনের প্রক্রিয়ায় আছি; অনুমোদন পাওয়ার পর সার্ভিস চালু হবে।', 'success');
     });
   });
 

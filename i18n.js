@@ -182,15 +182,15 @@
     'কীভাবে কাজ করে?': 'How Does It Work?',
     '<strong>ফ্রি অ্যাকাউন্ট তৈরি:</strong> একটি সঠিক ইমেইল ও মোবাইল নম্বর দিয়ে বিনামূল্যে রেজিস্ট্রেশন করুন। কোনো ডিপোজিট বা রেজিস্ট্রেশন ফি নেই।':
       '<strong>Create a Free Account:</strong> Register for free with a valid email and mobile number. No deposit or registration fee.',
-    '<strong>টাস্ক নির্বাচন:</strong> ড্যাশবোর্ডে সরাসরি মাইক্রোটাস্ক এবং আপকামিং অফারওয়াল (যেমন CPX Research, Lootably)-এর ক্যাম্পেইন থেকে পছন্দের কাজ শুরু করুন।':
-      '<strong>Choose a Task:</strong> Start any task from direct microtasks or upcoming offerwall campaigns (such as CPX Research, Lootably) in your dashboard.',
+    '<strong>টাস্ক নির্বাচন:</strong> ড্যাশবোর্ডে সরাসরি মাইক্রোটাস্ক এবং আপকামিং অফারওয়াল (যেমন CPX Research)-এর ক্যাম্পেইন থেকে পছন্দের কাজ শুরু করুন।':
+      '<strong>Choose a Task:</strong> Start any task from direct microtasks or upcoming offerwall campaigns (CPX Research) in your dashboard.',
     '<strong>সততার সাথে সম্পন্ন ও স্বয়ংক্রিয় ট্র্যাকিং:</strong> অফারওয়াল সার্ভে সম্পন্ন হলে স্বয়ংক্রিয় পোস্টব্যাকের মাধ্যমে এবং ডাইরেক্ট টাস্কে প্রুফ সাবমিশনের মাধ্যমে তথ্য সিস্টেমে জমা হয়।':
       '<strong>Complete Honestly & Auto-Tracking:</strong> Completed offerwall surveys are tracked via automatic server postbacks, and direct tasks via proof submission.',
     '<strong>যাচাই ও উত্তোলন:</strong> বিজ্ঞাপকের ভেরিফিকেশন ও ট্র্যাকিং চার্জব্যাক সাইকেল শেষে ব্যালেন্সে টাকা যুক্ত হয় এবং সর্বনিম্ন ৳৫০ হলেই বিকাশ, নগদ বা রকেটে উইথড্র করা যায়।':
       '<strong>Verify & Withdraw:</strong> After advertiser verification and the chargeback cycle, funds are added to your balance and can be withdrawn via bKash, Nagad, or Rocket starting at ৳50.',
     'অফারওয়াল সার্ভিস (ইন্টিগ্রেশন প্রক্রিয়াধীন)': 'Offerwall Services (Integration in Progress)',
-    '<strong>Lootably:</strong> বিশ্বমানের ডিজিটাল অ্যাপস, ওয়েব সাইন-আপ ও ব্রাউজিং অফার্স (শীঘ্রই আসছে)।':
-      '<strong>Lootably:</strong> Global digital apps, web sign-ups, and browsing offers (Coming Soon).',
+    'আমরা CPX Research-এর সাথে পার্টনারশিপ ও চূড়ান্ত অনুমোদনের প্রক্রিয়ায় আছি; অনুমোদন পাওয়ার পর সার্ভিস চালু হবে।':
+      'We are in the partnership approval process with CPX Research; the service will launch once final approval is received.',
     '<strong>CPX Research:</strong> মার্কেট রিসার্চ ও মতামত ভিত্তিক প্রশ্নাবলী (শীঘ্রই আসছে)।':
       '<strong>CPX Research:</strong> Market research and opinion-based surveys (Coming Soon).',
     'এই অফারগুলো লাইভ হলে সম্পন্ন হওয়ার পর স্বয়ংক্রিয় সার্ভার-টু-সার্ভার পোস্টব্যাকের মাধ্যমে ব্যালেন্স ট্র্যাক করা হবে।':
@@ -235,13 +235,13 @@
       'We pay directly via Bangladesh’s popular mobile financial services: <strong>bKash</strong>, <strong>Nagad</strong>, and <strong>Rocket</strong>.',
     '৬. কাজ সম্পন্ন করার পর ব্যালেন্স যোগ হতে ৭ থেকে ১৪ দিন সময় কেন লাগতে পারে?':
       '6. Why can it take 7 to 14 days for balance to be credited?',
-    'আমাদের কাজগুলো বিভিন্ন আন্তর্জাতিক অফারওয়াল (যেমন Lootably, CPX Research) এবং প্রত্যক্ষ বিজ্ঞাপক কর্তৃক স্পনসরকৃত। বিজ্ঞাপকরা নিশ্চিত করেন যে কাজটি কোনো ফেক স্ক্রিপ্ট বা বট ছাড়াই সম্পন্ন হয়েছে। আন্তর্জাতিক নেটওয়ার্কের ভেরিফিকেশন সাইকেল ও চার্জব্যাক ট্র্যাকিংয়ের জন্য ৭–১৪ দিন পর্যালোচনায় থাকে। যাচাই শেষ হওয়া মাত্রই তা উত্তোলনের উপযুক্ত হয়।':
-      'Our tasks are sponsored by global offerwalls (like Lootably, CPX Research) and direct advertisers who verify work is genuine. A 7–14 day review cycle prevents chargebacks and fraud; once verified, funds become withdrawable.',
+    'আমাদের কাজগুলো আন্তর্জাতিক অফারওয়াল (CPX Research) এবং প্রত্যক্ষ বিজ্ঞাপক কর্তৃক স্পনসরকৃত। বিজ্ঞাপকরা নিশ্চিত করেন যে কাজটি কোনো ফেক স্ক্রিপ্ট বা বট ছাড়াই সম্পন্ন হয়েছে। আন্তর্জাতিক নেটওয়ার্কের ভেরিফিকেশন সাইকেল ও চার্জব্যাক ট্র্যাকিংয়ের জন্য ৭–১৪ দিন পর্যালোচনায় থাকে। যাচাই শেষ হওয়া মাত্রই তা উত্তোলনের উপযুক্ত হয়।':
+      'Our tasks are sponsored by global offerwalls (CPX Research) and direct advertisers who verify work is genuine. A 7–14 day review cycle prevents chargebacks and fraud; once verified, funds become withdrawable.',
     'অফারওয়াল ও টাস্ক পার্টনার্স সংক্রান্ত': 'Offerwalls & Task Partners',
-    '৭. CPX Research বা Lootably অফার কবে চালু হবে এবং কীভাবে ক্রেডিট হয়?':
-      '7. When will CPX Research or Lootably launch and how are rewards credited?',
-    'আমরা Lootably ও CPX Research এর সাথে পার্টনারশিপের জন্য আবেদন প্রক্রিয়ায় আছি; চূড়ান্ত অনুমোদন পাওয়ার পর সার্ভিস চালু হবে। চালুর পর সার্ভার-টু-সার্ভার (S2S) পোস্টব্যাকের মাধ্যমে স্বয়ংক্রিয়ভাবে ব্যালেন্স ক্রেডিট হবে।':
-      'We are in the partnership approval process with Lootably and CPX Research. Once approved, rewards will credit automatically via server-to-server (S2S) postbacks.',
+    '৭. CPX Research অফার কবে চালু হবে এবং কীভাবে ক্রেডিট হয়?':
+      '7. When will CPX Research launch and how are rewards credited?',
+    'আমরা CPX Research-এর সাথে পার্টনারশিপ ও চূড়ান্ত অনুমোদনের প্রক্রিয়ায় আছি; অনুমোদন পাওয়ার পর সার্ভিস চালু হবে। চালুর পর সার্ভার-টু-সার্ভার (S2S) পোস্টব্যাকের মাধ্যমে স্বয়ংক্রিয়ভাবে ব্যালেন্স ক্রেডিট হবে।':
+      'We are in the partnership approval process with CPX Research. Once approved, rewards will credit automatically via server-to-server (S2S) postbacks.',
     '৮. বিজ্ঞাপক যদি কাজটি বাতিল (Chargeback / Reject) করে তবে কী হবে?':
       '8. What happens if an advertiser rejects or charges back a task?',
     'বিজ্ঞাপক কোনো কাজকে অসম্পূর্ণ, ডুপ্লিকেট বা ভিপিএন জনিত জালিয়াতি হিসেবে চিহ্নিত করলে উক্ত কাজের কমিশন তারা বাতিল করে দেয়। তাই সততার সাথে সঠিক তথ্য দিয়ে কাজ সম্পন্ন করা আবশ্যক।':
@@ -315,8 +315,8 @@
     'ইনসেন্টিভাইজড বা ফেক অ্যাপ রিভিউ দেওয়া যা থার্ড-পার্টি প্ল্যাটফর্মের নিয়মের পরিপন্থী।':
       'Posting incentivized or fake app reviews that violate third-party platform policies.',
     '৩. অফারওয়াল (Offerwall) ও পোস্টব্যাক নিয়মাবলী': '3. Offerwall & Postback Rules',
-    'আমাদের প্ল্যাটফর্মে সরাসরি মাইক্রোটাস্কের পাশাপাশি শীর্ষস্থানীয় আন্তর্জাতিক অফারওয়াল প্রোভাইডারদের (যেমন: <strong>Lootably, CPX Research</strong>) সার্ভিসসমূহ ইন্টিগ্রেশন প্রক্রিয়াধীন রয়েছে এবং নেটওয়ার্কের চূড়ান্ত অনুমোদনের পর উন্মুক্ত করা হবে।':
-      'Alongside direct microtasks, services from leading global offerwall providers (such as <strong>Lootably, CPX Research</strong>) are under integration and will launch upon final network approval.',
+    'আমাদের প্ল্যাটফর্মে সরাসরি মাইক্রোটাস্কের পাশাপাশি আন্তর্জাতিক অফারওয়াল প্রোভাইডার <strong>CPX Research</strong>-এর সার্ভিস ইন্টিগ্রেশন প্রক্রিয়াধীন রয়েছে এবং নেটওয়ার্কের চূড়ান্ত অনুমোদনের পর উন্মুক্ত করা হবে।':
+      'Alongside direct microtasks, services from global offerwall provider <strong>CPX Research</strong> are under integration and will launch upon final network approval.',
     'পার্টনার সার্ভার থেকে সার্ভার-টু-সার্ভার (S2S) পোস্টব্যাকের মাধ্যমে কাজ সম্পন্ন হওয়ার নিশ্চিত তথ্য পাওয়ার পরই ব্যালেন্সে ক্রেডিট যুক্ত হবে।':
       'Rewards are credited to your balance only after confirmed completion via server-to-server (S2S) postback from the partner server.',
     '<strong>বিজ্ঞাপক চার্জব্যাক ও রিভার্সাল:</strong> যদি কোনো বিজ্ঞাপক জালিয়াতি, অসম্পূর্ণ উত্তর বা ইনভ্যালিড ট্রাফিকের কারণে অফারটি বাতিল করে, তবে উক্ত অফারের ব্যালেন্স স্বয়ংক্রিয়ভাবে অ্যাকাউন্ট থেকে কেটে নেওয়া হবে।':
