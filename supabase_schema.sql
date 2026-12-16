@@ -361,7 +361,7 @@ AS $$
     FROM public.transactions
     WHERE status <> 'chargeback'
     GROUP BY user_id
-  ) tx ON tx.user_id = p.id::text
+  ) tx ON tx.user_id = p.id
   LEFT JOIN (
     SELECT user_id, COUNT(*) AS cnt
     FROM public.task_submissions
