@@ -326,3 +326,52 @@ EXCEPTION
     RAISE EXCEPTION 'You have already submitted proof for this task';
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- 12. Security Hardening: Lock down server-only RPC & provide privacy-safe Leaderboard RPC
+REVOKE ALL ON FUNCTION public.credit_user_cpx_survey(UUID, TEXT, NUMERIC, NUMERIC, NUMERIC, TEXT, INT) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.credit_user_cpx_survey(UUID, TEXT, NUMERIC, NUMERIC, NUMERIC, TEXT, INT) TO service_role;
+
+CREATE OR REPLACE FUNCTION public.get_leaderboard(p_limit INT DEFAULT 20)
+RETURNS TABLE (
+  rank_pos BIGINT,
+  display_name TEXT,
+  completed_count BIGINT,
+  total_earned NUMERIC(12, 2)
+)
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT
+    ROW_NUMBER() OVER (
+      ORDER BY (p.balance + p.withdrawn_balance) DESC,
+               (COALESCE(tx.cnt, 0) + COALESCE(sub.cnt, 0)) DESC,
+               p.created_at ASC
+    ) AS rank_pos,
+    CASE
+      WHEN length(trim(COALESCE(p.full_name, ''))) >= 2 THEN
+        left(trim(p.full_name), 18)
+      ELSE 'Ujrah Worker'
+    END AS display_name,
+    (COALESCE(tx.cnt, 0) + COALESCE(sub.cnt, 0))::BIGINT AS completed_count,
+    (p.balance + p.withdrawn_balance)::NUMERIC(12, 2) AS total_earned
+  FROM public.profiles p
+  LEFT JOIN (
+    SELECT user_id, COUNT(*) AS cnt
+    FROM public.transactions
+    WHERE status <> 'chargeback'
+    GROUP BY user_id
+  ) tx ON tx.user_id = p.id::text
+  LEFT JOIN (
+    SELECT user_id, COUNT(*) AS cnt
+    FROM public.task_submissions
+    WHERE status = 'approved'
+    GROUP BY user_id
+  ) sub ON sub.user_id = p.id
+  WHERE (p.balance + p.withdrawn_balance) > 0
+     OR (COALESCE(tx.cnt, 0) + COALESCE(sub.cnt, 0)) > 0
+  ORDER BY total_earned DESC, completed_count DESC, p.created_at ASC
+  LIMIT GREATEST(1, LEAST(COALESCE(p_limit, 20), 50));
+$$;
+
+GRANT EXECUTE ON FUNCTION public.get_leaderboard(INT) TO anon, authenticated;

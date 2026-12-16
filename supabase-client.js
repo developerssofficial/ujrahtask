@@ -305,6 +305,21 @@
       } catch (e) {
         return [];
       }
+    },
+
+    // Fetch privacy-safe leaderboard from Supabase RPC
+    getLeaderboard: async function(limit = 20) {
+      if (!supabase) return [];
+      try {
+        const { data, error } = await supabase.rpc('get_leaderboard', { p_limit: limit });
+        if (error) {
+          console.error('[UjrahTask Leaderboard]:', error);
+          return [];
+        }
+        return data || [];
+      } catch (e) {
+        return [];
+      }
     }
   };
 })();

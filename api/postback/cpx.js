@@ -30,35 +30,50 @@ module.exports = async function handler(req, res) {
       ip_click
     });
 
-    // 1. Validation of required parameters
-    if (!trans_id || !user_id || !secure_hash) {
-      console.error('[CPX Postback Error]: Missing required parameters.');
-      return res.status(400).json({ error: 'Missing required parameters' });
+    // 1. Optional CPX IP Allowlist (enable via CPX_ENFORCE_IP=true)
+    const clientIp = (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
+    if (process.env.CPX_ENFORCE_IP === 'true') {
+      const allowedIps = ['157.90.97.92', '2a01:4f8:d0a:30ff::2'];
+      if (!allowedIps.includes(clientIp)) {
+        console.warn('[CPX Postback Security]: Blocked non-CPX IP:', clientIp);
+        return res.status(403).json({ error: 'Forbidden IP' });
+      }
     }
 
-    // 2. Retrieve secure hash from Vercel Server Environment Variable
+    // 2. Validation of required parameters
+    if (!trans_id || !user_id || !secure_hash || !['1', '2'].includes(String(status))) {
+      console.error('[CPX Postback Error]: Missing or invalid required parameters.');
+      return res.status(400).json({ error: 'Missing or invalid required parameters' });
+    }
+
+    // 3. Retrieve secure hash from Vercel Server Environment Variable
     const appSecureHash = process.env.CPX_SECURE_HASH;
     if (!appSecureHash) {
       console.error('[CPX Postback Error]: CPX_SECURE_HASH is not configured on server.');
       return res.status(500).json({ error: 'Server configuration error: CPX_SECURE_HASH missing' });
     }
 
-    // 3. Verify secure_hash = MD5(trans_id + "-" + appSecureHash) per CPX Research postback spec
+    // 4. Constant-time verify secure_hash = MD5(trans_id + "-" + appSecureHash)
     const expectedHash = crypto
       .createHash('md5')
       .update(`${String(trans_id).trim()}-${appSecureHash.trim()}`)
       .digest('hex');
 
-    if (secure_hash.toLowerCase() !== expectedHash.toLowerCase()) {
-      console.error('[CPX Postback Security]: Invalid secure_hash. Received:', secure_hash, 'Expected:', expectedHash);
+    const receivedBuf = Buffer.from(String(secure_hash).trim().toLowerCase(), 'utf8');
+    const expectedBuf = Buffer.from(expectedHash.toLowerCase(), 'utf8');
+    if (receivedBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(receivedBuf, expectedBuf)) {
+      console.error('[CPX Postback Security]: Invalid secure_hash from IP:', clientIp);
       return res.status(403).json({ error: 'Invalid secure_hash' });
     }
 
-    // 4. Rate Conversion (CPX: 1000 Points = $1 USD, User receives 800 Points / 80%)
+    // 5. Rate Conversion (CPX: 1000 Points = $1 USD, User receives 800 Points / 80%)
     const usdToBdtRate = Number(process.env.USD_TO_BDT_RATE || 120);
     const points = parseFloat(amount_local || 0);
-    const earnedBdt = Number(((points / 1000) * usdToBdtRate).toFixed(2));
     const usdAmount = parseFloat(amount_usd || 0);
+    if (!Number.isFinite(points) || points < 0 || !Number.isFinite(usdAmount) || usdAmount < 0) {
+      return res.status(400).json({ error: 'Invalid reward amounts' });
+    }
+    const earnedBdt = Number(((points / 1000) * usdToBdtRate).toFixed(2));
 
     // 5. Database Interaction (Supabase PostgreSQL via standard REST API)
     const supabaseUrl = process.env.SUPABASE_URL;

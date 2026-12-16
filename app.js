@@ -23,6 +23,15 @@ document.addEventListener('DOMContentLoaded', () => {
     return window.ujrahI18n ? window.ujrahI18n.t(bnText) : bnText;
   }
 
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   let selectedTask = null;
   let currentFilter = 'all';
 
@@ -146,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="user-profile-badge" style="display: flex; align-items: center; gap: 8px;">
             <div class="avatar"><i class="fa-solid fa-user-check"></i></div>
-            <span class="username" style="font-weight: 600; color: var(--forest);">${currentUser.name || tr('আমার অ্যাকাউন্ট')}</span>
+            <span class="username" style="font-weight: 600; color: var(--forest);">${escapeHtml(currentUser.name || tr('আমার অ্যাকাউন্ট'))}</span>
             <button id="btn-logout" title="${tr('লগআউট')}" style="background: transparent; border: none; color: var(--text-dim); cursor: pointer; padding: 4px; font-size: 0.9rem;"><i class="fa-solid fa-right-from-bracket"></i></button>
           </div>
         `;
@@ -869,7 +878,7 @@ document.addEventListener('DOMContentLoaded', () => {
       li.innerHTML = `
         <span>
           <i class="fa-solid ${isChargeback ? 'fa-rotate-left text-danger' : 'fa-circle-check text-emerald'}"></i>
-          ${tx.provider || 'CPX Research'} · <small style="color: var(--text-dim);">${tx.trans_id} (${dateStr})</small>
+          ${escapeHtml(tx.provider || 'CPX Research')} · <small style="color: var(--text-dim);">${escapeHtml(tx.trans_id)} (${escapeHtml(dateStr)})</small>
         </span>
         <span style="color: ${statusColor}; font-weight: 700;">
           ${amt >= 0 ? '+' : ''}৳ ${amt.toFixed(2)} (${statusLabel})
