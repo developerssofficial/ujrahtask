@@ -115,4 +115,8 @@ begin
 end $$;
 revoke all on function public.uj_market_action(text,jsonb) from public,anon;
 grant execute on function public.uj_market_action(text,jsonb) to authenticated;
+alter table uj_market.accounts enable row level security;
+alter table uj_market.deposits enable row level security;
+alter table uj_market.jobs enable row level security;
+alter table uj_market.proofs enable row level security;
 commit;
