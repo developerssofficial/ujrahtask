@@ -1,3 +1,4 @@
+if (new URLSearchParams(location.search).get('next') === 'market' && document.getElementById('market-start')) document.getElementById('market-start').checked = true;
 // UjrahTask - Production Platform Engine
 document.addEventListener('DOMContentLoaded', () => {
   // Authentication State
@@ -619,7 +620,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentUser = userSession;
         showToast('আলহামদুলিল্লাহ! সফলভাবে লগইন হয়েছে। ড্যাশবোর্ডে নিয়ে যাওয়া হচ্ছে...', 'success');
         setTimeout(() => {
-          window.location.href = 'tasks.html';
+          window.location.href = document.getElementById('market-start')?.checked ? 'market.html' : 'tasks.html';
         }, 1000);
       } catch (err) {
         if (alertBox) {
@@ -715,7 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentUser = newUser;
         showToast(isEnglish() ? 'Account created successfully! Welcome to the dashboard.' : 'আলহামদুলিল্লাহ! অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে। টাস্ক ড্যাশবোর্ডে স্বাগতম!', 'success');
         setTimeout(() => {
-          window.location.href = 'tasks.html';
+          window.location.href = document.getElementById('market-start')?.checked ? 'market.html' : 'tasks.html';
         }, 1200);
       } catch (err) {
         if (alertBox) {
@@ -899,3 +900,4 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTransactionHistory();
   });
 });
+
